@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T22:19:47Z",
+  "updatedAt": "2026-12-06T22:28:48Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -13,7 +13,7 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/enaya-app-latest",
       "repo": "osos3lomangy2-droid/enaya-app",
       "status": "published",
-      "updatedAt": "2026-12-06T22:19:23Z",
+      "updatedAt": "2026-12-06T22:19:27Z",
       "commitSha": "65d565c3f5f4de3a5a588421c7bfc751c55d1e95",
       "assetSizeBytes": 70221404
     },
@@ -28,8 +28,10 @@
       "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/alameya-customer-latest/alameya-customer-latest.apk",
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-customer-latest",
       "repo": "Osama-Abdel-Nabi-Rushdi/alameya_mentainance",
-      "status": "pending_ci",
-      "updatedAt": null
+      "status": "published",
+      "updatedAt": "2026-12-06T22:28:27Z",
+      "commitSha": "5898b7a89ce4135d3ce4f34678aee1547e93958d",
+      "assetSizeBytes": 96336283
     },
     "alameya-technician": {
       "projectIndex": "02",
