@@ -76,11 +76,11 @@ const PROJECTS = [
         caption: "Home Care booking, hydrated 6-bed Nursing Ward Map & 75%-readiness Hospital-to-Home Discharge"
       },
       {
-        label: "Cycle 1: Patient",
+        label: "Cycle 1: Patient Live",
         kind: "video",
         route: "enaya-app / 01_patient_demo.mp4",
         srcs: ["assets/enaya/cycles/01_patient_demo.mp4"],
-        caption: "Patient Cycle: Overview, Home Care Booking, Family Profile, Visit Tracking, Appointments, EHR & Invoices"
+        caption: "Patient Cycle Live (34s on OPPO + Live Odoo): Ali Sayed (MRN/2026/00001), Home Care booking, visit tracking, EHR & Invoices"
       },
       {
         label: "Cycle 2: Doctor",
@@ -102,6 +102,13 @@ const PROJECTS = [
         route: "enaya-app / 04_ambulance_demo.mp4",
         srcs: ["assets/enaya/cycles/04_ambulance_demo.mp4"],
         caption: "Ambulance & Maps Cycle (Live Device): Patient Locations Map, Field Trip Route & 3D In-App Navigation"
+      },
+      {
+        label: "Cycle 5: Odoo ERP",
+        kind: "video",
+        route: "enaya-odoo / 05_odoo_cycle_demo.mp4",
+        srcs: ["assets/enaya/cycles/05_odoo_cycle_demo.mp4"],
+        caption: "Odoo 19 Hospital Backend Cycle (32s): Command Center (15 KPIs), Appointments, Bed Map, Admissions, Vitals, Live Fleet Map, Billing & NPHIES"
       },
       {
         label: "Care Cycle MP4",
@@ -1231,10 +1238,76 @@ const CARE_CYCLE_STAGES = [
   }
 ];
 
+const CC_VIDEO_CHAPTERS = [
+  {
+    label: "Cycle 01 · Patient Live (34s)",
+    src: "assets/enaya/cycles/01_patient_demo.mp4",
+    caption: "Patient Live (34s, OPPO + Live Odoo): Ali Sayed dashboard (MRN/2026/00001), Home Care booking, visit tracking, EHR & Invoices"
+  },
+  {
+    label: "Cycle 02 · Doctor Alerts (22s)",
+    src: "assets/enaya/cycles/02_doctor_demo.mp4",
+    caption: "Doctor Role (22s): Early Warning System (SpO2 87% alert), clinical tools grid, deduplicated queue & inpatients"
+  },
+  {
+    label: "Cycle 03 · Nurse Station (23s)",
+    src: "assets/enaya/cycles/03_nurse_demo.mp4",
+    caption: "Nurse Role (23s): Shift cockpit, Morse/Braden clinical tools, 4-bed ward map & bedside vitals capture"
+  },
+  {
+    label: "Cycle 04 · Ambulance GPS (26s)",
+    src: "assets/enaya/cycles/04_ambulance_demo.mp4",
+    caption: "Ambulance Live (26s): Google Maps patient pin, route distance/ETA (19.2 km) & 3D in-app turn-by-turn navigation"
+  },
+  {
+    label: "Cycle 05 · Odoo ERP (32s)",
+    src: "assets/enaya/cycles/05_odoo_cycle_demo.mp4",
+    caption: "Odoo 19 Backend (32s): Command Center (15 KPIs), Physicians, Appointments, Bed Map, Fleet Map, Billing & NPHIES"
+  },
+  {
+    label: "8-Phase Overview (35s)",
+    src: "assets/enaya/care_cycle_full.mp4",
+    caption: "Complete 8-Phase Clinical Care Walkthrough (Intake -> Doctor -> Care Plan -> Nurse Bed/Vitals -> Rx -> Discharge -> ZATCA)"
+  }
+];
+
 let ccActiveIdx = 0;
 let ccAutoTimer = null;
 let ccAutoPlaying = true;
 let ccViewMode = "interactive";
+let ccActiveVidIdx = 0;
+
+function getLocalizedCareChapter(ch, idx) {
+  if (currentLang !== "ar") return ch;
+  const tr = window.PORTFOLIO_AR?.careChapters?.[idx];
+  return tr ? { ...ch, label: tr.label || ch.label, caption: tr.caption || ch.caption } : ch;
+}
+
+function renderCareChapters(shouldPlay) {
+  const chaptersEl = document.getElementById("ccVideoChapters");
+  const vidPlayer = document.getElementById("ccVideoPlayer");
+  const vidCapEl = document.getElementById("ccVideoCaption");
+  const vidPathEl = document.getElementById("ccVideoPath");
+  if (!chaptersEl) return;
+
+  chaptersEl.innerHTML = CC_VIDEO_CHAPTERS.map((raw, idx) => {
+    const ch = getLocalizedCareChapter(raw, idx);
+    return `<button type="button" class="lc-chapter-btn ${idx === ccActiveVidIdx ? "active" : ""}" role="tab" aria-selected="${idx === ccActiveVidIdx}" data-cc-vid="${idx}">${ch.label}</button>`;
+  }).join("");
+
+  const cur = getLocalizedCareChapter(CC_VIDEO_CHAPTERS[ccActiveVidIdx], ccActiveVidIdx);
+  if (vidPlayer && cur) {
+    if (vidPlayer.getAttribute("src") !== cur.src) {
+      vidPlayer.src = cur.src;
+    }
+    if (vidCapEl) vidCapEl.textContent = cur.caption;
+    if (vidPathEl) vidPathEl.textContent = cur.src;
+    if (shouldPlay) {
+      vidPlayer.currentTime = 0;
+      vidPlayer.play().catch(() => {});
+    }
+  }
+}
 
 function getLocalizedCareStage(raw, idx) {
   if (currentLang !== "ar") return raw;
@@ -1344,8 +1417,19 @@ function setupCareCycle() {
   const intWrap = document.getElementById("ccInteractiveWrap");
   const vidWrap = document.getElementById("ccVideoWrap");
   const vidPlayer = document.getElementById("ccVideoPlayer");
+  const chaptersEl = document.getElementById("ccVideoChapters");
 
   if (!stepsEl) return;
+
+  if (chaptersEl) {
+    renderCareChapters(false);
+    chaptersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cc-vid]");
+      if (!btn) return;
+      ccActiveVidIdx = Number(btn.dataset.ccVid);
+      renderCareChapters(true);
+    });
+  }
 
   stepsEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-cc-step]");
@@ -1466,6 +1550,7 @@ function applyLanguage(lang) {
   updateThemeButtonText();
   renderProjects();
   renderCareCycle();
+  renderCareChapters(false);
   renderLifecycle();
   renderLifecycleChapters(false);
 }

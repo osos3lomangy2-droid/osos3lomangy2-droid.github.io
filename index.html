@@ -92,7 +92,7 @@
           <div class="lifecycle-controls">
             <div class="segmented-control" role="tablist" aria-label="Care lifecycle view mode">
               <button id="ccModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true" data-i18n="careModeInteractive">Interactive Walkthrough</button>
-              <button id="ccModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="careModeVideo">Full Video (35s)</button>
+              <button id="ccModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="careModeVideo">Recorded Videos (6)</button>
             </div>
             <button id="ccAutoToggle" class="btn-secondary lc-play-btn" type="button">Pause Cycle</button>
           </div>
@@ -108,12 +108,13 @@
         </div>
 
         <div id="ccVideoWrap" class="lifecycle-video-shell" hidden>
+          <div class="lc-video-chapters" id="ccVideoChapters" role="tablist" aria-label="Clinical care demo videos"></div>
           <div class="media-stage lifecycle-video-stage">
-            <video id="ccVideoPlayer" src="assets/enaya/care_cycle_full.mp4" controls muted loop playsinline preload="metadata"></video>
+            <video id="ccVideoPlayer" src="assets/enaya/cycles/01_patient_demo.mp4" controls muted loop playsinline preload="metadata"></video>
           </div>
           <div class="media-caption">
-            <span data-i18n="careVideoCap">Complete 8-Phase Clinical Care Walkthrough (Intake -> Doctor -> Care Plan -> Nurse Bed/Vitals -> Rx -> Discharge -> ZATCA)</span>
-            <span>assets/enaya/care_cycle_full.mp4</span>
+            <span id="ccVideoCaption">Patient Live (34s, OPPO + Live Odoo): Ali Sayed dashboard (MRN/2026/00001), Home Care booking, visit tracking &amp; tabs</span>
+            <span id="ccVideoPath">assets/enaya/cycles/01_patient_demo.mp4</span>
           </div>
         </div>
       </div>
