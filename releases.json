@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T22:02:13Z",
+  "updatedAt": "2026-12-06T22:19:47Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -12,8 +12,10 @@
       "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/enaya-app-latest/enaya-hospital-latest.apk",
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/enaya-app-latest",
       "repo": "osos3lomangy2-droid/enaya-app",
-      "status": "pending_ci",
-      "updatedAt": null
+      "status": "published",
+      "updatedAt": "2026-12-06T22:19:23Z",
+      "commitSha": "65d565c3f5f4de3a5a588421c7bfc751c55d1e95",
+      "assetSizeBytes": 70221404
     },
     "alameya-customer": {
       "projectIndex": "02",
@@ -55,7 +57,7 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-dashboard-latest",
       "repo": "osos3lomangy2-droid/alameya_dashboard",
       "status": "published",
-      "updatedAt": "2026-12-06T22:01:53Z",
+      "updatedAt": "2026-12-06T22:01:56Z",
       "commitSha": "e15192eb30bae129a842fc27e348687e9eb84c36",
       "assetSizeBytes": 16647801
     },
