@@ -76,6 +76,34 @@ const PROJECTS = [
         caption: "Home Care booking, hydrated 6-bed Nursing Ward Map & 75%-readiness Hospital-to-Home Discharge"
       },
       {
+        label: "Cycle 1: Patient",
+        kind: "video",
+        route: "enaya-app / 01_patient_demo.mp4",
+        srcs: ["assets/enaya/cycles/01_patient_demo.mp4"],
+        caption: "Patient Cycle: Overview, Home Care Booking, Family Profile, Visit Tracking, Appointments, EHR & Invoices"
+      },
+      {
+        label: "Cycle 2: Doctor",
+        kind: "video",
+        route: "enaya-app / 02_doctor_demo.mp4",
+        srcs: ["assets/enaya/cycles/02_doctor_demo.mp4"],
+        caption: "Doctor Cycle: 2x2 Clinical Tools Grid (KPIs, Alerts), Deduplicated Clinic Queue, Inpatients & Profile"
+      },
+      {
+        label: "Cycle 3: Nurse",
+        kind: "video",
+        route: "enaya-app / 03_nurse_demo.mp4",
+        srcs: ["assets/enaya/cycles/03_nurse_demo.mp4"],
+        caption: "Nurse Cycle: 3x2 Nursing Tools Grid (Wound Care, Fluid Balance), Ward Bed Map & Bedside Vitals Capture"
+      },
+      {
+        label: "Cycle 4: Ambulance",
+        kind: "video",
+        route: "enaya-app / 04_ambulance_demo.mp4",
+        srcs: ["assets/enaya/cycles/04_ambulance_demo.mp4"],
+        caption: "Ambulance & Maps Cycle (Live Device): Patient Locations Map, Field Trip Route & 3D In-App Navigation"
+      },
+      {
         label: "Care Cycle MP4",
         kind: "video",
         route: "enaya-app / care_cycle_full.mp4",
@@ -176,21 +204,21 @@ const PROJECTS = [
         kind: "video",
         route: "alameya-customer / cycle1_customer_journey.mp4",
         srcs: ["assets/alameya/cycles/01_cycle1_customer_journey.mp4"],
-        caption: "Cycle 01 (57s): Customer smart diagnostics triage, slot booking & order tracking (Arabic voiceover — unmute in player)"
+        caption: "Cycle 01 (57s): Smart diagnostics, slot booking & live 3D Google Maps tracking synced with dispatcher & tech (Arabic voiceover — unmute)"
       },
       {
         label: "Cycle 2: Dispatch",
         kind: "video",
         route: "alameya-dashboard / cycle2_operations_dispatch.mp4",
         srcs: ["assets/alameya/cycles/02_cycle2_operations_dispatch.mp4"],
-        caption: "Cycle 02 (47s): 5 Riyadh dispatch zones radar, fleet telemetry & 96% Smart Match assignment (Arabic voiceover — unmute in player)"
+        caption: "Cycle 02 (47s): 5 Riyadh dispatch zones radar, 96% Smart Match & live phone GPS map sync (Arabic voiceover — unmute)"
       },
       {
         label: "Cycle 3: Technician",
         kind: "video",
         route: "alameya-technician / cycle3_technician_offline.mp4",
         srcs: ["assets/alameya/cycles/03_cycle3_technician_offline.mp4"],
-        caption: "Cycle 03 (46s): Field technician job queue, live navigation, work orders & offline sync (Arabic voiceover — unmute in player)"
+        caption: "Cycle 03 (46s): Field technician app, night GPS navigation map, work orders & offline Hive drafts (Arabic voiceover — unmute)"
       },
       {
         label: "Cycle 4: AMC",
@@ -902,17 +930,17 @@ const LC_VIDEO_CHAPTERS = [
   {
     label: "Cycle 01 · Customer (57s)",
     src: "assets/alameya/cycles/01_cycle1_customer_journey.mp4",
-    caption: "Cycle 01 (57s): Customer Smart Diagnostics, Slot Booking & Order Tracking (Arabic voiceover — unmute in player)"
+    caption: "Cycle 01 (57s): Smart diagnostics, slot booking & live 3D Google Maps GPS tracking (Arabic voiceover — unmute in player)"
   },
   {
     label: "Cycle 02 · Dispatch (47s)",
     src: "assets/alameya/cycles/02_cycle2_operations_dispatch.mp4",
-    caption: "Cycle 02 (47s): 5 Riyadh Zones Radar, Fleet Telemetry & 96% Smart Match Assignment (Arabic voiceover — unmute in player)"
+    caption: "Cycle 02 (47s): 5 Riyadh Zones Radar, 96% Smart Match & live phone GPS sync (Arabic voiceover — unmute in player)"
   },
   {
     label: "Cycle 03 · Technician (46s)",
     src: "assets/alameya/cycles/03_cycle3_technician_offline.mp4",
-    caption: "Cycle 03 (46s): Field Technician App, Navigation, Itemized Work Orders & Offline Sync (Arabic voiceover — unmute in player)"
+    caption: "Cycle 03 (46s): Field Technician App, night navigation map, work orders & offline drafts (Arabic voiceover — unmute in player)"
   },
   {
     label: "Cycle 04 · AMC & Loyalty (48s)",
