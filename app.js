@@ -76,6 +76,28 @@ const PROJECTS = [
         caption: "Home Care booking, hydrated 6-bed Nursing Ward Map & 75%-readiness Hospital-to-Home Discharge"
       },
       {
+        label: "Odoo ERP Suite",
+        kind: "spread",
+        route: "enaya-odoo / clinical-and-cfo",
+        srcs: [
+          "assets/enaya/odoo/01_odoo_command_center.png",
+          "assets/enaya/odoo/06_odoo_bed_map.png",
+          "assets/enaya/odoo/09_odoo_live_fleet_map.png"
+        ],
+        caption: "Odoo 19 Command Center (15 KPIs + Live Inbox), Extended Care Ward Bed Map & Live Riyadh Fleet Dispatch Map"
+      },
+      {
+        label: "Odoo Billing & CFO",
+        kind: "spread",
+        route: "enaya-odoo / nphies-and-cfo",
+        srcs: [
+          "assets/enaya/odoo/04_odoo_appointments.png",
+          "assets/enaya/odoo/10_odoo_nphies_preauth.png",
+          "assets/enaya/odoo/11_odoo_cfo_dashboard.png"
+        ],
+        caption: "Odoo Appointments Schedule, NPHIES Insurance Pre-Authorizations (Bupa Arabia) & CFO Unit Economics Dashboard"
+      },
+      {
         label: "Cycle 1: Patient Live",
         kind: "video",
         route: "enaya-app / 01_patient_demo.mp4",
