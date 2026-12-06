@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Osama Abdel-Nabi — Software Engineer (Flutter, Node.js & ERP Systems)</title>
+  <meta name="description" content="Engineering portfolio of Osama Abdel-Nabi: multi-role healthcare platforms, field operations ecosystems, IoT management backends, and offline-first mobile tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Osama Abdel-Nabi</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#work">Selected Work</a>
+        <a href="#care-cycle">Care Lifecycle</a>
+        <a href="#lifecycle">Dispatch Lifecycle</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cv.html" class="cv-link-pill">Printable CV</a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">Software Engineer · Flutter, Node.js &amp; Odoo Systems</div>
+        <h1>Building production mobile ecosystems, field-service platforms, and backend APIs.</h1>
+        <p class="hero-summary">
+          I design and ship full-stack applications with clean architecture, strict state management, and automated test coverage — spanning healthcare platforms, multi-app dispatch systems, IoT inventory servers, and offline-first field utilities.
+        </p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-primary">Selected Work</a>
+          <a href="cv.html" class="btn-secondary">Open CV / PDF</a>
+          <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary">GitHub Profile</a>
+          <button id="copyEmailHero" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com">Copy Email</button>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-value">5</div>
+            <div class="metric-label">Documented work systems across Healthcare, Field Service, IoT, GIS &amp; E-Commerce</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">3 Apps + Cloud</div>
+            <div class="metric-label">Unified maintenance ecosystem (Customer, Technician, Admin Cockpit &amp; Functions)</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">40+ Endpoints</div>
+            <div class="metric-label">Custom Odoo ERP medical module &amp; Express 5 REST APIs with Swagger docs</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">68 Specs</div>
+            <div class="metric-label">Passing Jest + Supertest integration tests on SolarVision API + 70+ Flutter test files</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Case Studies</div>
+            <h2 class="section-title">Selected Engineering Work</h2>
+          </div>
+          <p class="section-desc">
+            Switch between screens or play the recorded demo video directly inside each system viewport.
+          </p>
+        </div>
+
+        <div class="projects-stack" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <section id="care-cycle" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Clinical Workflow Architecture · Enaya Hospital</div>
+            <h2 class="section-title">End-to-End Care Lifecycle</h2>
+          </div>
+          <div class="lifecycle-controls">
+            <div class="segmented-control" role="tablist" aria-label="Care lifecycle view mode">
+              <button id="ccModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true">Interactive Walkthrough</button>
+              <button id="ccModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false">Full Video (35s)</button>
+            </div>
+            <button id="ccAutoToggle" class="btn-secondary lc-play-btn" type="button">Pause Cycle</button>
+          </div>
+        </div>
+
+        <p class="lifecycle-intro">
+          Step through the complete hospital &amp; extended-care continuum for patient <code>EN-84920</code> across Patient Portal, Clinic Doctor Cockpit, Nursing Station, E-Prescriptions, Discharge Readiness, and ZATCA Settlement — backed by 40+ Odoo ERP REST endpoints.
+        </p>
+
+        <div id="ccInteractiveWrap" class="lifecycle-shell">
+          <div class="cc-steps" id="ccSteps" role="tablist" aria-label="Clinical care stages"></div>
+          <div class="cc-stage-body" id="ccStageBody"></div>
+        </div>
+
+        <div id="ccVideoWrap" class="lifecycle-video-shell" hidden>
+          <div class="media-stage lifecycle-video-stage">
+            <video id="ccVideoPlayer" src="assets/enaya/care_cycle_full.mp4" controls muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="media-caption">
+            <span>Complete 8-Phase Clinical Care Walkthrough (Intake -> Doctor -> Care Plan -> Nurse Bed/Vitals -> Rx -> Discharge -> ZATCA)</span>
+            <span>assets/enaya/care_cycle_full.mp4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lifecycle" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Synchronized System Architecture</div>
+            <h2 class="section-title">End-to-End Dispatch Lifecycle</h2>
+          </div>
+          <div class="lifecycle-controls">
+            <div class="segmented-control" role="tablist" aria-label="Lifecycle view mode">
+              <button id="lcModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true">Interactive Flow</button>
+              <button id="lcModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false">Recorded Videos (5)</button>
+            </div>
+            <button id="lcAutoToggle" class="btn-secondary lc-play-btn" type="button">Pause Cycle</button>
+          </div>
+        </div>
+
+        <p class="lifecycle-intro">
+          Follow a single maintenance order (<code>#REQ-8841</code>) in real time across the Customer App, Dispatcher Web Cockpit, and Field Technician App — from choosing the <code>10:00 - 12:00</code> slot through smart distance/specialty matching, Gantt scheduling, live GPS arrival tracking, itemized work-order pricing, and ZATCA QR billing.
+        </p>
+
+        <div id="lcInteractiveWrap" class="lifecycle-shell">
+          <div class="lc-steps" id="lcSteps" role="tablist" aria-label="Lifecycle stages"></div>
+
+          <div class="lc-stage-grid" id="lcStageGrid"></div>
+
+          <div class="lc-telemetry" id="lcTelemetry"></div>
+        </div>
+
+        <div id="lcVideoWrap" class="lifecycle-video-shell" hidden>
+          <div class="lc-video-chapters" id="lcVideoChapters" role="tablist" aria-label="Maintenance demo videos"></div>
+          <div class="media-stage lifecycle-video-stage">
+            <video id="lcVideoPlayer" src="assets/alameya/cycles/01_cycle1_customer_journey.mp4" controls muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="media-caption">
+            <span id="lcVideoCaption">Cycle 01 (57s): Customer Smart Diagnostics, Slot Booking &amp; Order Tracking (Arabic voiceover — unmute in player)</span>
+            <span id="lcVideoPath">assets/alameya/cycles/01_cycle1_customer_journey.mp4</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Capabilities</div>
+            <h2 class="section-title">Technical Architecture &amp; Tooling</h2>
+          </div>
+          <p class="section-desc">
+            Technologies verified directly across the production repositories above.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-card">
+            <h3>Mobile &amp; Desktop Clients</h3>
+            <p>Feature-first Clean Architecture applications supporting Android, iOS, Web, and Windows Desktop.</p>
+            <ul class="capability-list">
+              <li>Flutter &amp; Dart (3.8 - 3.12)</li>
+              <li>BLoC / Cubit &amp; Equatable</li>
+              <li>GetIt &amp; Injectable DI</li>
+              <li>GoRouter &amp; Freezed</li>
+              <li>Drift (SQLite) &amp; Hive Offline Storage</li>
+              <li>Google Maps, Flutter Map &amp; Geolocator</li>
+              <li>WCAG 2.1 AA &amp; Bilingual RTL/LTR</li>
+            </ul>
+          </div>
+
+          <div class="capability-card">
+            <h3>Backend, ERP &amp; Cloud</h3>
+            <p>Structured REST services, custom ERP modules, and serverless event triggers.</p>
+            <ul class="capability-list">
+              <li>Node.js &amp; Express 5</li>
+              <li>MongoDB &amp; Mongoose</li>
+              <li>Odoo ERP Custom Modules (Python / XML)</li>
+              <li>Odoo OWL Dashboards &amp; QWeb PDF Reports</li>
+              <li>Firebase Auth, Firestore &amp; Storage</li>
+              <li>Cloud Functions v2 &amp; FCM Push</li>
+              <li>Swagger / OpenAPI Documentation</li>
+            </ul>
+          </div>
+
+          <div class="capability-card">
+            <h3>Security, Payments &amp; Quality</h3>
+            <p>Hardened authentication, compliance workflows, and automated regression suites.</p>
+            <ul class="capability-list">
+              <li>Argon2 Password Hashing &amp; JWT Rotation</li>
+              <li>Fine-Grained RBAC Permissions</li>
+              <li>Zod Schema Validation &amp; Helmet</li>
+              <li>Jest, Supertest &amp; mongodb-memory-server</li>
+              <li>Flutter Widget &amp; Overflow Tests</li>
+              <li>Moyasar Payments &amp; ZATCA TLV QR</li>
+              <li>Excel Import / Export &amp; PDF Generation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <h2>Available for Software Engineering Roles</h2>
+            <p>Open to Flutter, Mobile Systems, and Full-Stack opportunities. Reach out directly or inspect the source repositories.</p>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:osos3lomangy2@gmail.com" class="btn-primary">osos3lomangy2@gmail.com</a>
+            <button id="copyEmailFooter" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com">Copy Email</button>
+            <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary">GitHub</a>
+            <a href="cv.html" class="btn-secondary">Printable CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>Osama Abdel-Nabi — Engineering Portfolio</span>
+    <span>Built from verified project repositories &amp; automated captures</span>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button id="lightboxClose" class="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

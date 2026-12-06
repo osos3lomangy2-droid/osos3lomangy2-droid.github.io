@@ -1,0 +1,1260 @@
+const PROJECTS = [
+  {
+    index: "01",
+    domain: "Healthcare · Flutter + Odoo ERP",
+    title: "Enaya Hospital & Extended Care Platform",
+    summary:
+      "Multi-role digital healthcare platform serving Patients, Doctors, and Nurses across outpatient clinics, inpatient extended care, and home-care visits, backed by a custom Odoo ERP clinical module.",
+    facts: [
+      { label: "Client Scope", value: "39 modular Flutter features across Patient, Doctor & Nurse workflows" },
+      { label: "Backend", value: "Custom Odoo module (enaya_hospital) with 40+ REST endpoints & QWeb PDFs" },
+      { label: "Accessibility", value: "WCAG 2.1 AA contrast, 48dp touch targets, protected 997 call & AR/EN RTL" },
+      { label: "Verification", value: "44 Flutter test files covering design tokens, roles, overflow & l10n" }
+    ],
+    tags: ["Flutter", "BLoC / Cubit", "Clean Architecture", "Odoo ERP", "Python", "OWL + Leaflet", "WCAG 2.1 AA"],
+    repos: [
+      { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/enaya-app" }
+    ],
+    scopeNote:
+      "Production transparency: online payment gateway and live CCHI/NPHIES insurance feeds are staged behind AppConfig.showMockData pending production gateway onboarding.",
+    media: [
+      {
+        label: "Patient Suite",
+        kind: "spread",
+        route: "enaya-app / patient-portal",
+        srcs: ["assets/enaya/01_patient.png", "assets/enaya/02_appointments.png", "assets/enaya/03_ehr.png"],
+        caption: "Patient Overview, Appointments Booking & Electronic Health Record (click any screen to zoom)"
+      },
+      {
+        label: "Doctor Station",
+        kind: "desktop",
+        route: "enaya-app / doctor-dashboard",
+        srcs: ["assets/enaya/07_doctor.png"],
+        caption: "Doctor clinical dashboard with clinic queue, inpatient metrics, and prescription actions"
+      },
+      {
+        label: "Nurse Station",
+        kind: "desktop",
+        route: "enaya-app / nurse-station",
+        srcs: ["assets/enaya/08_nurse.png"],
+        caption: "Nurse shift station tracking bed occupancy and urgent ward alerts"
+      },
+      {
+        label: "Billing & Dark",
+        kind: "spread",
+        route: "enaya-app / billing-and-theme",
+        srcs: ["assets/enaya/04_invoices.png", "assets/enaya/05_account.png", "assets/enaya/06_dark.png"],
+        caption: "ZATCA-ready billing view, Family/Insurance profile & High-Contrast Dark Mode"
+      },
+      {
+        label: "Mobile Vitals",
+        kind: "spread",
+        route: "enaya-app / mobile-vitals",
+        srcs: ["assets/enaya/09_vitals.png", "assets/enaya/03_ehr.png", "assets/enaya/06_dark.png"],
+        caption: "Nurse bedside vitals capture with color-blind-safe VitalBadge indicators"
+      },
+      {
+        label: "Care Plan & Rx",
+        kind: "spread",
+        route: "enaya-app / extended-care-and-rx",
+        srcs: [
+          "assets/enaya/cycle/care_04_doctor_inpatients.png",
+          "assets/enaya/cycle/care_05_care_plan.png",
+          "assets/enaya/cycle/care_06_prescriptions.png"
+        ],
+        caption: "Doctor inpatient ward rounds, multidisciplinary 65% recovery Care Plan & digital E-Prescriptions"
+      },
+      {
+        label: "Beds & Discharge",
+        kind: "spread",
+        route: "enaya-app / ward-and-transition",
+        srcs: [
+          "assets/enaya/cycle/care_02_home_care_booking.png",
+          "assets/enaya/cycle/17_nurse_mobile_bed_map.png",
+          "assets/enaya/cycle/care_07_discharge_plan.png"
+        ],
+        caption: "Home Care booking, hydrated 6-bed Nursing Ward Map & 75%-readiness Hospital-to-Home Discharge"
+      },
+      {
+        label: "Care Cycle MP4",
+        kind: "video",
+        route: "enaya-app / care_cycle_full.mp4",
+        srcs: ["assets/enaya/care_cycle_full.mp4"],
+        caption: "35s End-to-End Care Walkthrough across Intake, Doctor, Nurse Ward, Rx, Discharge & ZATCA Billing"
+      },
+      {
+        label: "Demo Video",
+        kind: "video",
+        route: "enaya-app / walkthrough.mp4",
+        srcs: ["assets/enaya/demo.mp4"],
+        caption: "Multi-screen product walkthrough across Patient, Doctor, and Nurse workflows"
+      }
+    ]
+  },
+  {
+    index: "02",
+    domain: "Field Service · 3 Flutter Apps + Firebase",
+    title: "Alalameya Maintenance Ecosystem",
+    summary:
+      "End-to-end field maintenance platform uniting three dedicated Flutter applications — Customer App, Field Technician App, and Operations & Dispatcher Dashboard — synchronized via Cloud Firestore and Cloud Functions v2.",
+    facts: [
+      { label: "Customer App", value: "18 features, smart diagnostic triage, Moyasar payment, PDF & ZATCA QR receipts" },
+      { label: "Technician App", value: "10 features, live GPS trip map, itemized work orders & offline draft sync" },
+      { label: "Admin Cockpit", value: "23 features, live Riyadh Zones dispatcher radar, AMC contracts & audit logs" },
+      { label: "Cloud Backend", value: "Cloud Firestore real-time streams & Node.js Cloud Functions v2 FCM triggers" }
+    ],
+    tags: ["Flutter", "Shadcn UI", "BLoC", "Cloud Firestore", "Cloud Functions v2", "Moyasar", "Google Maps"],
+    repos: [
+      { label: "Admin Dashboard", url: "https://github.com/osos3lomangy2-droid/alameya_dashboard" },
+      { label: "Technician App", url: "https://github.com/osos3lomangy2-droid/alameya_technician" },
+      { label: "Customer App", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/alameya_mentainance" }
+    ],
+    scopeNote: null,
+    media: [
+      {
+        label: "Live Dispatcher",
+        kind: "desktop",
+        route: "alameya-dashboard / dispatcher-radar",
+        srcs: ["assets/alameya/02_dispatcher.png"],
+        caption: "Riyadh Zones radar, smart technician matching (96%), SLA alerts & cash custody limits"
+      },
+      {
+        label: "Admin Cockpit",
+        kind: "desktop",
+        route: "alameya-dashboard / executive-cockpit",
+        srcs: ["assets/alameya/01_cockpit.png"],
+        caption: "Executive cockpit with SLA escalations, digital revenue, and urgent dispatch queue"
+      },
+      {
+        label: "Requests Table",
+        kind: "desktop",
+        route: "alameya-dashboard / requests",
+        srcs: ["assets/alameya/03_requests.png"],
+        caption: "Filterable maintenance requests DataTable2 with bulk technician assignment"
+      },
+      {
+        label: "Analytics",
+        kind: "desktop",
+        route: "alameya-dashboard / reports",
+        srcs: ["assets/alameya/04_reports.png"],
+        caption: "7-day revenue trend, order volume bars, status breakdown & top technicians"
+      },
+      {
+        label: "AMC Contracts",
+        kind: "desktop",
+        route: "alameya-dashboard / contracts",
+        srcs: ["assets/alameya/05_contracts.png"],
+        caption: "Annual Maintenance Contracts (ARR tracking, covered HVAC/electrical assets & visit schedules)"
+      },
+      {
+        label: "Technician App",
+        kind: "spread",
+        route: "alameya-technician / mobile",
+        srcs: ["assets/alameya/06_tech_light.png", "assets/alameya/07_tech_dark.png", "assets/alameya/08_tech_wo.png"],
+        caption: "Technician queue (Light & Dark Mode) and itemized work-order builder with offline drafts"
+      },
+      {
+        label: "Customer App",
+        kind: "spread",
+        route: "alameya-customer / orders",
+        srcs: ["assets/alameya/09_cust_light.png", "assets/alameya/10_cust_dark.png"],
+        caption: "Customer real-time order tracking & Moyasar payment confirmation (Light & Dark)"
+      },
+      {
+        label: "Schedule & Gantt",
+        kind: "spread",
+        route: "alameya-ecosystem / full-cycle",
+        srcs: [
+          "assets/alameya/cycle/cust_cycle_01_datetime.png",
+          "assets/alameya/cycle/tech_cycle_02_details.png",
+          "assets/alameya/cycle/cust_cycle_02_order_details.png"
+        ],
+        caption: "End-to-end slot booking (10:00-12:00), technician dispatch window & real-time ETA audit trail"
+      },
+      {
+        label: "Cycle 1: Customer",
+        kind: "video",
+        route: "alameya-customer / cycle1_customer_journey.mp4",
+        srcs: ["assets/alameya/cycles/01_cycle1_customer_journey.mp4"],
+        caption: "Cycle 01 (57s): Customer smart diagnostics triage, slot booking & order tracking (Arabic voiceover — unmute in player)"
+      },
+      {
+        label: "Cycle 2: Dispatch",
+        kind: "video",
+        route: "alameya-dashboard / cycle2_operations_dispatch.mp4",
+        srcs: ["assets/alameya/cycles/02_cycle2_operations_dispatch.mp4"],
+        caption: "Cycle 02 (47s): 5 Riyadh dispatch zones radar, fleet telemetry & 96% Smart Match assignment (Arabic voiceover — unmute in player)"
+      },
+      {
+        label: "Cycle 3: Technician",
+        kind: "video",
+        route: "alameya-technician / cycle3_technician_offline.mp4",
+        srcs: ["assets/alameya/cycles/03_cycle3_technician_offline.mp4"],
+        caption: "Cycle 03 (46s): Field technician job queue, live navigation, work orders & offline sync (Arabic voiceover — unmute in player)"
+      },
+      {
+        label: "Cycle 4: AMC",
+        kind: "video",
+        route: "alameya-dashboard / cycle4_governance_loyalty.mp4",
+        srcs: ["assets/alameya/cycles/04_cycle4_governance_loyalty.mp4"],
+        caption: "Cycle 04 (48s): Annual Maintenance Contracts (AMC), preventive visit schedules & governance (Arabic voiceover — unmute in player)"
+      },
+      {
+        label: "Full-Cycle Sync",
+        kind: "video",
+        route: "alameya-ecosystem / full_cycle.mp4",
+        srcs: ["assets/alameya/full_cycle.mp4"],
+        caption: "Synchronized 3-App Video: Customer Request -> Dispatcher Gantt -> Tech Trip -> ZATCA Work Order"
+      }
+    ]
+  },
+  {
+    index: "03",
+    domain: "Smart Infrastructure · Node.js + Flutter",
+    title: "SolarVision EMS (Solar Street-Lighting)",
+    summary:
+      "Full-stack IoT device inventory and operations management platform built with a hardened Express 5 / MongoDB REST API and a dark-mode Flutter enterprise dashboard.",
+    facts: [
+      { label: "Security", value: "Argon2 password hashing, JWT refresh session rotation, RBAC & Helmet" },
+      { label: "API Design", value: "Modular Express 5 controllers, Zod validation, Pino logging & Swagger UI" },
+      { label: "Test Suite", value: "18 Jest + Supertest suites (68/68 passing) with mongodb-memory-server" },
+      { label: "Dashboard UI", value: "Projects, Gateways, Lighting Units & Users RBAC grids with FL Chart" }
+    ],
+    tags: ["Node.js", "Express 5", "MongoDB", "Argon2", "JWT + RBAC", "Jest / Supertest", "Flutter", "FL Chart"],
+    repos: [
+      { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/solar_energy" }
+    ],
+    scopeNote:
+      "Current scope manages physical device inventory (Projects, Gateways, Lighting Units), RBAC, and Audit logs; hardware telemetry and dimming control are scoped as future domains.",
+    media: [
+      {
+        label: "Dashboard",
+        kind: "desktop",
+        route: "solarvision-ems / overview",
+        srcs: ["assets/solar/01_dashboard.png"],
+        caption: "Executive KPIs, area/bar/donut inventory charts, and asset distribution"
+      },
+      {
+        label: "Lighting Units",
+        kind: "desktop",
+        route: "solarvision-ems / lighting-units",
+        srcs: ["assets/solar/02_units.png"],
+        caption: "Enterprise data grid for Lighting Units with assignment filters and project links"
+      },
+      {
+        label: "Gateways",
+        kind: "desktop",
+        route: "solarvision-ems / gateways",
+        srcs: ["assets/solar/03_gateways.png"],
+        caption: "LoRaWAN gateway inventory with coordinates, serial tracking & assignment status"
+      },
+      {
+        label: "Projects",
+        kind: "desktop",
+        route: "solarvision-ems / projects",
+        srcs: ["assets/solar/04_projects.png"],
+        caption: "Solar infrastructure project directory with geolocation and dependency checks"
+      },
+      {
+        label: "Users & RBAC",
+        kind: "desktop",
+        route: "solarvision-ems / users",
+        srcs: ["assets/solar/05_users.png"],
+        caption: "Role-based user administration backed by Argon2 & JWT session rotation"
+      },
+      {
+        label: "Auth",
+        kind: "desktop",
+        route: "solarvision-ems / login",
+        srcs: ["assets/solar/06_login.png"],
+        caption: "Minimalist sign-in screen connected to Express 5 authentication endpoints"
+      },
+      {
+        label: "Demo Video",
+        kind: "video",
+        route: "solarvision-ems / walkthrough.mp4",
+        srcs: ["assets/solar/demo.mp4"],
+        caption: "SolarVision EMS full dashboard and inventory walkthrough"
+      }
+    ]
+  },
+  {
+    index: "04",
+    domain: "Offline-First GIS · Flutter + Drift",
+    title: "Pole Location App (Field Asset Registry)",
+    summary:
+      "Offline-first Android & iOS field engineering utility enabling technicians to capture, map, validate, and export utility pole coordinates in zero-connectivity environments.",
+    facts: [
+      { label: "Persistence", value: "Drift (SQLite) local database with strict Clean Architecture layers" },
+      { label: "GIS & GPS", value: "Configurable accuracy threshold, duplicate ID guards & Google Maps polylines" },
+      { label: "Data Exchange", value: "Bulk Excel (.xlsx) import/export pipelines with native share workflows" },
+      { label: "Code Quality", value: "Freezed immutable models, GetIt/Injectable DI & GoRouter" }
+    ],
+    tags: ["Flutter", "Drift (SQLite)", "Freezed", "BLoC / Cubit", "Geolocator", "Google Maps", "Excel Export"],
+    repos: [
+      { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/poll_location_app" }
+    ],
+    scopeNote: null,
+    media: [
+      {
+        label: "Field Workflow",
+        kind: "spread",
+        route: "pole-location-app / core-flow",
+        srcs: ["assets/poll/01_home.png", "assets/poll/02_list.png", "assets/poll/03_details.png"],
+        caption: "Field launchpad, Drift SQLite pole registry & GPS coordinate inspection"
+      },
+      {
+        label: "Settings & Dark",
+        kind: "spread",
+        route: "pole-location-app / settings-dark",
+        srcs: ["assets/poll/04_settings.png", "assets/poll/05_list_dark.png", "assets/poll/06_home_dark.png"],
+        caption: "GPS accuracy threshold configuration & Dark Mode for night field inspections"
+      },
+      {
+        label: "Demo Video",
+        kind: "video",
+        route: "pole-location-app / walkthrough.mp4",
+        srcs: ["assets/poll/demo.mp4"],
+        caption: "Pole Location App multi-screen offline workflow"
+      }
+    ]
+  },
+  {
+    index: "05",
+    domain: "Multi-App E-Commerce · Flutter + Firebase + Supabase",
+    title: "Furnitchi (Vernici) E-Commerce Ecosystem",
+    summary:
+      "Two-app furniture and home-decor commerce platform uniting a bilingual AR/EN customer storefront (Cloud Firestore, Stripe checkout flow, Google Maps address lookup) with an Admin catalog portal powered by Supabase Storage.",
+    facts: [
+      { label: "Customer App", value: "Clean Architecture + BLoC/Cubit, GetIt/Injectable, Firebase Auth, Google Sign-In & Firestore" },
+      { label: "Payments & Shipping", value: "Stripe payment sheet integration (test-key config) & Google Maps / Geolocator Saudi shipping" },
+      { label: "Admin Portal", value: "ProductBloc & clean use cases for catalog CRUD, color variants, discounts & Supabase image uploads" },
+      { label: "Localization", value: "English & Arabic AppLocalizations delegates with SAR & multi-currency cart calculations" }
+    ],
+    tags: ["Flutter", "Clean Architecture", "BLoC / Cubit", "Cloud Firestore", "Supabase Storage", "Stripe", "Google Maps", "AR / EN"],
+    repos: [
+      { label: "Customer App", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/furnitchi-app" },
+      { label: "Admin Portal", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/furnitchi_admin" }
+    ],
+    scopeNote:
+      "Verified scope: PaymentPage in furnitchi-app currently targets Stripe test-key configuration while catalog persistence and Admin media uploads connect to Cloud Firestore and Supabase Storage.",
+    media: [
+      {
+        label: "Storefront",
+        kind: "spread",
+        route: "furnitchi-app / home-shop",
+        srcs: ["assets/furnitchi/01_home.png", "assets/furnitchi/02_shop.png"],
+        caption: "Vernici / Furnithi Homes hero showcase, category shortcuts & filtered product grid"
+      },
+      {
+        label: "Product & Cart",
+        kind: "spread",
+        route: "furnitchi-app / detail-cart",
+        srcs: ["assets/furnitchi/03_product_detail.png", "assets/furnitchi/04_cart.png"],
+        caption: "Architectural product detail sheet & live SAR subtotal/shipping cart summary"
+      },
+      {
+        label: "Wishlist",
+        kind: "spread",
+        route: "furnitchi-app / favorites",
+        srcs: ["assets/furnitchi/05_favorites.png", "assets/furnitchi/02_shop.png"],
+        caption: "Favorites curation synced with ProductsDisplayCubit & catalog search"
+      },
+      {
+        label: "Admin Editor",
+        kind: "desktop",
+        route: "furnitchi_admin / product-editor",
+        srcs: ["assets/furnitchi/06_admin_editor.png"],
+        caption: "Furnitchi Admin product editor with Supabase image gallery, pricing, stock & homepage featured toggles"
+      },
+      {
+        label: "Demo Video",
+        kind: "video",
+        route: "furnitchi / walkthrough.mp4",
+        srcs: ["assets/furnitchi/demo.mp4"],
+        caption: "End-to-end walkthrough across Furnitchi Customer Storefront and Admin Catalog Editor"
+      }
+    ]
+  }
+];
+
+const activeMediaState = {};
+
+function renderProjects() {
+  const container = document.getElementById("projectsContainer");
+  container.innerHTML = "";
+
+  PROJECTS.forEach((proj, pIdx) => {
+    const article = document.createElement("article");
+    article.className = "case-study";
+
+    const factsHtml = proj.facts
+      .map((f) => `<li><strong>${f.label}</strong><span>${f.value}</span></li>`)
+      .join("");
+    const tagsHtml = proj.tags.map((t) => `<span class="tech-tag">${t}</span>`).join("");
+    const reposHtml = proj.repos
+      .map((r) => `<a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.label} ↗</a>`)
+      .join("");
+
+    const thumbsHtml = proj.media
+      .map((m, mIdx) => {
+        const preview =
+          m.kind === "video"
+            ? `<div class="thumb-preview"><span class="thumb-video-badge">MP4</span></div>`
+            : `<div class="thumb-preview">${m.srcs.slice(0, 3).map((s) => `<img src="${s}" alt="" loading="lazy" />`).join("")}</div>`;
+        return `
+          <button type="button" class="thumb-btn ${mIdx === 0 ? "active" : ""}" data-proj="${pIdx}" data-media="${mIdx}">
+            ${preview}
+            <span class="thumb-label">${m.label}</span>
+          </button>`;
+      })
+      .join("");
+
+    article.innerHTML = `
+      <div class="case-info">
+        <div class="case-meta">
+          <span class="case-index">PROJECT ${proj.index}</span>
+          <span class="case-domain">${proj.domain}</span>
+        </div>
+        <h3 class="case-title">${proj.title}</h3>
+        <p class="case-summary">${proj.summary}</p>
+        <ul class="case-facts">${factsHtml}</ul>
+        <div class="tech-tags">${tagsHtml}</div>
+        <div class="case-links">${reposHtml}</div>
+        ${proj.scopeNote ? `<p class="scope-note">${proj.scopeNote}</p>` : ""}
+      </div>
+      <div class="media-panel">
+        <div class="media-toolbar">
+          <span class="media-toolbar-title" id="route-${pIdx}"></span>
+          <button type="button" class="zoom-btn" data-zoom-proj="${pIdx}">Expand</button>
+        </div>
+        <div class="media-stage" id="stage-${pIdx}"></div>
+        <div class="thumb-strip">${thumbsHtml}</div>
+        <div class="media-caption">
+          <span id="caption-${pIdx}"></span>
+          <span id="counter-${pIdx}"></span>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(article);
+    setMedia(pIdx, 0);
+  });
+}
+
+function setMedia(projIdx, mediaIdx) {
+  const proj = PROJECTS[projIdx];
+  const item = proj.media[mediaIdx];
+  activeMediaState[projIdx] = mediaIdx;
+
+  const stage = document.getElementById(`stage-${projIdx}`);
+  const route = document.getElementById(`route-${projIdx}`);
+  const caption = document.getElementById(`caption-${projIdx}`);
+  const counter = document.getElementById(`counter-${projIdx}`);
+  const zoomBtn = document.querySelector(`[data-zoom-proj="${projIdx}"]`);
+
+  document.querySelectorAll(`.thumb-btn[data-proj="${projIdx}"]`).forEach((btn, idx) => {
+    btn.classList.toggle("active", idx === mediaIdx);
+  });
+
+  route.textContent = item.route;
+  caption.textContent = item.caption;
+  counter.textContent = `${mediaIdx + 1} / ${proj.media.length}`;
+
+  if (item.kind === "video") {
+    stage.innerHTML = `<video src="${item.srcs[0]}" controls autoplay muted loop playsinline></video>`;
+    zoomBtn.style.display = "none";
+  } else if (item.kind === "desktop") {
+    stage.innerHTML = `
+      <div class="desktop-frame">
+        <div class="desktop-chrome">
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+          <span class="chrome-dot"></span>
+          <span class="chrome-label">${item.label}</span>
+        </div>
+        <img src="${item.srcs[0]}" alt="${proj.title} — ${item.label}" />
+      </div>`;
+    stage.querySelector("img").addEventListener("click", () =>
+      openLightbox(item.srcs[0], `${proj.title} — ${item.caption}`)
+    );
+    zoomBtn.style.display = "inline-block";
+  } else {
+    const phonesHtml = item.srcs
+      .map(
+        (s, idx) =>
+          `<div class="phone-frame" data-src="${s}" data-idx="${idx}"><img src="${s}" alt="${proj.title} screen ${idx + 1}" /></div>`
+      )
+      .join("");
+    stage.innerHTML = `<div class="phone-spread">${phonesHtml}</div>`;
+    stage.querySelectorAll(".phone-frame").forEach((frame) => {
+      frame.addEventListener("click", () =>
+        openLightbox(frame.dataset.src, `${proj.title} — ${item.caption}`)
+      );
+    });
+    zoomBtn.style.display = "inline-block";
+  }
+}
+
+function openLightbox(src, caption) {
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxImg").alt = caption;
+  document.getElementById("lightboxCaption").textContent = caption;
+  lb.classList.add("open");
+}
+
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+function setupInteractions() {
+  document.getElementById("projectsContainer").addEventListener("click", (e) => {
+    const thumb = e.target.closest(".thumb-btn");
+    if (thumb) {
+      setMedia(Number(thumb.dataset.proj), Number(thumb.dataset.media));
+      return;
+    }
+    const zoom = e.target.closest("[data-zoom-proj]");
+    if (zoom) {
+      const pIdx = Number(zoom.dataset.zoomProj);
+      const mIdx = activeMediaState[pIdx] || 0;
+      const item = PROJECTS[pIdx].media[mIdx];
+      if (item.kind !== "video") {
+        openLightbox(item.srcs[0], `${PROJECTS[pIdx].title} — ${item.caption}`);
+      }
+    }
+  });
+
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightbox").addEventListener("click", (e) => {
+    if (e.target.id === "lightbox") closeLightbox();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeLightbox();
+  });
+
+  const toggleBtn = document.getElementById("themeToggle");
+  const saved = localStorage.getItem("portfolio_theme") || "light";
+  if (saved === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    toggleBtn.textContent = "Light";
+  }
+  toggleBtn.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    const next = isDark ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("portfolio_theme", next);
+    toggleBtn.textContent = next === "dark" ? "Light" : "Dark";
+  });
+
+  ["copyEmailHero", "copyEmailFooter"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.email);
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => (btn.textContent = prev), 1800);
+      } catch {
+        window.location.href = `mailto:${btn.dataset.email}`;
+      }
+    });
+  });
+}
+
+const LIFECYCLE_STAGES = [
+  {
+    num: "01",
+    actor: "Customer",
+    shortTitle: "Select Time Slot",
+    shortSub: "pending · 10:00-12:00",
+    activeKey: "cust",
+    cust: {
+      src: "assets/alameya/cycle/cust_cycle_01_datetime.png",
+      badge: "Booking · 10:00 - 12:00",
+      foot: "DateTimeSelectionCubit validates >= 2h lead time before Moyasar checkout."
+    },
+    dash: {
+      src: "assets/alameya/02_dispatcher.png",
+      badge: "Queue Incoming",
+      foot: "Pending request enters North Riyadh zone queue with SLA countdown timer."
+    },
+    tech: {
+      src: "assets/alameya/cycle/tech_01_requests.png",
+      badge: "Standby Roster",
+      foot: "Field technician awaits dispatcher slot assignment on active shift."
+    },
+    headline: "Stage 01 — Customer Books Service & Preferred Maintenance Window",
+    description:
+      "The Customer App validates available morning/evening slots via DateTimeSelectionCubit (enforcing a 2-hour minimum lead time), confirms payment, and writes requests/REQ-8841 with status: pending.",
+    firestoreDoc: "requests/REQ-8841 -> { status: \"pending\", scheduledDate: \"2026-12-07\", timeRange: \"10:00-12:00\", location: \"Al Yasmin, Riyadh\" }"
+  },
+  {
+    num: "02",
+    actor: "Coordinator",
+    shortTitle: "Smart Match Radar",
+    shortSub: "96% score · Riyadh",
+    activeKey: "dash",
+    cust: {
+      src: "assets/alameya/09_cust_light.png",
+      badge: "Paid · Awaiting Tech",
+      foot: "Customer sees paid booking confirmation in realtime Orders stream."
+    },
+    dash: {
+      src: "assets/alameya/02_dispatcher.png",
+      badge: "Smart Match 96%",
+      foot: "Riyadh Zone radar ranks nearest HVAC technician by Haversine distance & load."
+    },
+    tech: {
+      src: "assets/alameya/cycle/tech_01_requests.png",
+      badge: "Shift Available",
+      foot: "Technician telemetry heartbeat streams battery, speed & cash custody state."
+    },
+    headline: "Stage 02 — Operations Coordinator Reviews Radar & Smart Match",
+    description:
+      "The Dispatcher Web Cockpit plots REQ-8841 inside the North Riyadh zone polygon, detects SLA urgency, and computes a 96% Smart Match recommendation factoring specialty match, live distance, and unsettled cash limits.",
+    firestoreDoc: "SmartMatchEngine -> score(distance: 2.5km, specialty: HVAC, custody: 650/2000 SAR) = 96%"
+  },
+  {
+    num: "03",
+    actor: "Coordinator",
+    shortTitle: "Gantt Slot Assign",
+    shortSub: "assigned · 10:30 AM",
+    activeKey: "dash",
+    cust: {
+      src: "assets/alameya/09_cust_light.png",
+      badge: "Assigned · FCM Alert",
+      foot: "Cloud Functions v2 triggers instant push notification on status transition."
+    },
+    dash: {
+      src: "assets/alameya/cycle/dash_cycle_02_gantt.png",
+      badge: "Gantt Conflict Check",
+      foot: "Coordinator assigns REQ-8841 onto technician timeline with overlap guard."
+    },
+    tech: {
+      src: "assets/alameya/cycle/tech_01_requests.png",
+      badge: "Assigned · 10:30 AM",
+      foot: "Job REQ-8841 appears in technician queue with 'Start Request' action."
+    },
+    headline: "Stage 03 — Coordinator Assigns Window on Timeline & Triggers Push",
+    description:
+      "Assigning via DispatcherRepo writes status: assigned, appends an immutable request_status_logs entry, and fires a Cloud Functions v2 FCM trigger notifying the technician's device.",
+    firestoreDoc: "requests/REQ-8841 -> { status: \"assigned\", technicianId: \"tech-1\", technicianName: \"Ahmed Al-Otaibi\" } + request_status_logs"
+  },
+  {
+    num: "04",
+    actor: "Technician",
+    shortTitle: "Checks Time & Moves",
+    shortSub: "on_the_way · GPS",
+    activeKey: "tech",
+    cust: {
+      src: "assets/alameya/cycle/cust_cycle_02_order_details.png",
+      badge: "Tech Departed",
+      foot: "Customer Order Details card activates live ETA & distance indicator."
+    },
+    dash: {
+      src: "assets/alameya/cycle/dash_cycle_02_gantt.png",
+      badge: "Status -> En Route",
+      foot: "Timeline block flips to blue 'En Route' & polyline draws to customer pin."
+    },
+    tech: {
+      src: "assets/alameya/cycle/tech_cycle_02_details.png",
+      badge: "7/12 · 10:00-12:00",
+      foot: "Technician inspects exact visit window, opens Google Maps & taps 'Arrived'."
+    },
+    headline: "Stage 04 — Technician Verifies Visit Window & Starts GPS Route",
+    description:
+      "On RequestDetailsScreen, the technician reviews the customer's exact booked slot (7/12/2026 · 10:00 - 12:00), opens navigation to حي الياسمين, and streams live coordinates to technicians_live.",
+    firestoreDoc: "technicians_live/+966550111222 -> { status: \"en_route\", activeRequestId: \"REQ-8841\", lat: 24.805, lng: 46.630 }"
+  },
+  {
+    num: "05",
+    actor: "Customer",
+    shortTitle: "Live ETA & Audit",
+    shortSub: "2.5 km · 8 min",
+    activeKey: "cust",
+    cust: {
+      src: "assets/alameya/cycle/cust_cycle_02_order_details.png",
+      badge: "2.5 km · 8 mins",
+      foot: "Geolocator computes live distance while RequestStatusLogCubit renders trail."
+    },
+    dash: {
+      src: "assets/alameya/02_dispatcher.png",
+      badge: "Live Route Vector",
+      foot: "Coordinator monitors route telemetry and speed across fleet radar."
+    },
+    tech: {
+      src: "assets/alameya/cycle/tech_cycle_02_details.png",
+      badge: "Arriving on Site",
+      foot: "One-tap WhatsApp / phone escalation & arrival confirmation button."
+    },
+    headline: "Stage 05 — Customer Tracks Live Technician Distance & Audit Log",
+    description:
+      "Customer OrderDetailsScreen streams watchRequestById and RequestStatusLogRepo in parallel: calculating 2.5 km • 8 mins distance/ETA while showing every status change by Customer, Coordinator, and Technician.",
+    firestoreDoc: "request_status_logs -> [pending(customer 09:12), assigned(admin 09:18), on_the_way(technician 10:02)]"
+  },
+  {
+    num: "06",
+    actor: "Technician",
+    shortTitle: "Work Order & ZATCA",
+    shortSub: "completed · QR",
+    activeKey: "tech",
+    cust: {
+      src: "assets/alameya/cycle/cust_cycle_02_order_details.png",
+      badge: "ZATCA TLV QR Paid",
+      foot: "Digital invoice button unlocks ZATCA Base64 TLV QR & thermal roll PDF."
+    },
+    dash: {
+      src: "assets/alameya/04_reports.png",
+      badge: "Revenue Logged",
+      foot: "Executive reports aggregate completed job revenue & tech cash custody."
+    },
+    tech: {
+      src: "assets/alameya/08_tech_wo.png",
+      badge: "Work Order Submitted",
+      foot: "Technician logs spare parts + installation cost (offline Hive draft sync)."
+    },
+    headline: "Stage 06 — On-Site Work Order Pricing & ZATCA QR Settlement",
+    description:
+      "Upon arrival, CreateWorkOrderScreen itemizes parts & installation labor (persisted locally via Hive drafts against weak signal). Settlement generates a compliant ZATCA TLV QR invoice and updates KPI analytics.",
+    firestoreDoc: "work_orders/WO-8841 -> { itemsTotal: 195.0, installation: 120.0, vat: 15%, zatcaQr: base64Tlv }"
+  }
+];
+
+let lcActiveIdx = 0;
+let lcAutoTimer = null;
+let lcAutoPlaying = true;
+let lcViewMode = "interactive";
+
+function renderLifecycle() {
+  const stepsEl = document.getElementById("lcSteps");
+  const gridEl = document.getElementById("lcStageGrid");
+  const telEl = document.getElementById("lcTelemetry");
+  if (!stepsEl || !gridEl || !telEl) return;
+
+  stepsEl.innerHTML = LIFECYCLE_STAGES.map(
+    (s, idx) => `
+      <button class="lc-step-btn ${idx === lcActiveIdx ? "active" : ""}" type="button" role="tab" aria-selected="${idx === lcActiveIdx}" data-lc-step="${idx}">
+        <div class="lc-step-top">
+          <span class="lc-step-num">${s.num}</span>
+          <span class="lc-step-actor">${s.actor}</span>
+        </div>
+        <span class="lc-step-title">${s.shortTitle}</span>
+        <span class="lc-step-sub">${s.shortSub}</span>
+      </button>
+    `
+  ).join("");
+
+  const cur = LIFECYCLE_STAGES[lcActiveIdx];
+  const cards = [
+    { key: "cust", title: "Customer App (Flutter)", wide: false, data: cur.cust },
+    { key: "dash", title: "Coordinator Web Cockpit", wide: true, data: cur.dash },
+    { key: "tech", title: "Technician App (Flutter)", wide: false, data: cur.tech }
+  ];
+
+  gridEl.innerHTML = cards
+    .map(
+      (c) => `
+      <div class="lc-actor-card ${c.wide ? "lc-actor-card--wide" : ""} ${cur.activeKey === c.key ? "is-primary" : ""}">
+        <div class="lc-actor-head">
+          <span class="lc-actor-name">${c.title}</span>
+          <span class="lc-actor-badge">${c.data.badge}</span>
+        </div>
+        <div class="lc-actor-viewport">
+          <img src="${c.data.src}" alt="${c.title} — ${cur.shortTitle}" data-lc-zoom="${c.data.src}" data-lc-cap="${c.title}: ${cur.headline}" />
+        </div>
+        <div class="lc-actor-foot">${c.data.foot}</div>
+      </div>
+    `
+    )
+    .join("");
+
+  telEl.innerHTML = `
+    <div class="lc-tel-narrative">
+      <strong>${cur.headline}</strong>
+      <p>${cur.description}</p>
+    </div>
+    <div class="lc-tel-code">
+      <span class="lc-tel-code-label">Synchronized Firestore &amp; Domain Transition</span>
+      <code>${cur.firestoreDoc}</code>
+    </div>
+  `;
+}
+
+function setLifecycleStep(idx, stopAuto) {
+  lcActiveIdx = (idx + LIFECYCLE_STAGES.length) % LIFECYCLE_STAGES.length;
+  if (stopAuto && lcAutoPlaying) {
+    lcAutoPlaying = false;
+    stopLifecycleTimer();
+    const btn = document.getElementById("lcAutoToggle");
+    if (btn) btn.textContent = "Play Cycle";
+  }
+  renderLifecycle();
+}
+
+function startLifecycleTimer() {
+  stopLifecycleTimer();
+  lcAutoTimer = setInterval(() => {
+    if (lcViewMode === "interactive" && lcAutoPlaying) {
+      setLifecycleStep(lcActiveIdx + 1, false);
+    }
+  }, 4000);
+}
+
+function stopLifecycleTimer() {
+  if (lcAutoTimer) {
+    clearInterval(lcAutoTimer);
+    lcAutoTimer = null;
+  }
+}
+
+const LC_VIDEO_CHAPTERS = [
+  {
+    label: "Cycle 01 · Customer (57s)",
+    src: "assets/alameya/cycles/01_cycle1_customer_journey.mp4",
+    caption: "Cycle 01 (57s): Customer Smart Diagnostics, Slot Booking & Order Tracking (Arabic voiceover — unmute in player)"
+  },
+  {
+    label: "Cycle 02 · Dispatch (47s)",
+    src: "assets/alameya/cycles/02_cycle2_operations_dispatch.mp4",
+    caption: "Cycle 02 (47s): 5 Riyadh Zones Radar, Fleet Telemetry & 96% Smart Match Assignment (Arabic voiceover — unmute in player)"
+  },
+  {
+    label: "Cycle 03 · Technician (46s)",
+    src: "assets/alameya/cycles/03_cycle3_technician_offline.mp4",
+    caption: "Cycle 03 (46s): Field Technician App, Navigation, Itemized Work Orders & Offline Sync (Arabic voiceover — unmute in player)"
+  },
+  {
+    label: "Cycle 04 · AMC & Loyalty (48s)",
+    src: "assets/alameya/cycles/04_cycle4_governance_loyalty.mp4",
+    caption: "Cycle 04 (48s): Annual Maintenance Contracts (AMC), Preventive Schedules & Governance (Arabic voiceover — unmute in player)"
+  },
+  {
+    label: "3-App Sync (15s)",
+    src: "assets/alameya/full_cycle.mp4",
+    caption: "Synchronized 3-App Walkthrough: Request Slot -> Dispatcher Smart-Match & Gantt -> Tech Trip -> ZATCA Work Order"
+  }
+];
+
+function setupLifecycle() {
+  const stepsEl = document.getElementById("lcSteps");
+  const gridEl = document.getElementById("lcStageGrid");
+  const autoBtn = document.getElementById("lcAutoToggle");
+  const modeInt = document.getElementById("lcModeInteractive");
+  const modeVid = document.getElementById("lcModeVideo");
+  const intWrap = document.getElementById("lcInteractiveWrap");
+  const vidWrap = document.getElementById("lcVideoWrap");
+  const vidPlayer = document.getElementById("lcVideoPlayer");
+  const chaptersEl = document.getElementById("lcVideoChapters");
+  const vidCapEl = document.getElementById("lcVideoCaption");
+  const vidPathEl = document.getElementById("lcVideoPath");
+
+  if (!stepsEl) return;
+
+  function setLifecycleVideo(idx, shouldPlay) {
+    const ch = LC_VIDEO_CHAPTERS[idx];
+    if (!ch || !vidPlayer) return;
+    if (chaptersEl) {
+      chaptersEl.querySelectorAll(".lc-chapter-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+        btn.setAttribute("aria-selected", String(i === idx));
+      });
+    }
+    if (vidPlayer.getAttribute("src") !== ch.src) {
+      vidPlayer.src = ch.src;
+    }
+    if (vidCapEl) vidCapEl.textContent = ch.caption;
+    if (vidPathEl) vidPathEl.textContent = ch.src;
+    if (shouldPlay) {
+      vidPlayer.currentTime = 0;
+      vidPlayer.play().catch(() => {});
+    }
+  }
+
+  if (chaptersEl) {
+    chaptersEl.innerHTML = LC_VIDEO_CHAPTERS.map(
+      (ch, idx) =>
+        `<button type="button" class="lc-chapter-btn ${idx === 0 ? "active" : ""}" role="tab" aria-selected="${idx === 0}" data-lc-vid="${idx}">${ch.label}</button>`
+    ).join("");
+    chaptersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-lc-vid]");
+      if (!btn) return;
+      setLifecycleVideo(Number(btn.dataset.lcVid), true);
+    });
+  }
+
+  stepsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-lc-step]");
+    if (!btn) return;
+    setLifecycleStep(Number(btn.dataset.lcStep), true);
+  });
+
+  gridEl.addEventListener("click", (e) => {
+    const img = e.target.closest("[data-lc-zoom]");
+    if (!img) return;
+    if (lcAutoPlaying) {
+      lcAutoPlaying = false;
+      stopLifecycleTimer();
+      if (autoBtn) autoBtn.textContent = "Play Cycle";
+    }
+    openLightbox(img.dataset.lcZoom, img.dataset.lcCap);
+  });
+
+  if (autoBtn) {
+    autoBtn.addEventListener("click", () => {
+      lcAutoPlaying = !lcAutoPlaying;
+      autoBtn.textContent = lcAutoPlaying ? "Pause Cycle" : "Play Cycle";
+      if (lcAutoPlaying) {
+        startLifecycleTimer();
+      } else {
+        stopLifecycleTimer();
+      }
+    });
+  }
+
+  function switchMode(nextMode) {
+    lcViewMode = nextMode;
+    const isVid = nextMode === "video";
+    modeInt.classList.toggle("active", !isVid);
+    modeInt.setAttribute("aria-selected", String(!isVid));
+    modeVid.classList.toggle("active", isVid);
+    modeVid.setAttribute("aria-selected", String(isVid));
+    intWrap.hidden = isVid;
+    vidWrap.hidden = !isVid;
+    if (autoBtn) autoBtn.hidden = isVid;
+    if (isVid && vidPlayer) {
+      vidPlayer.currentTime = 0;
+      vidPlayer.play().catch(() => {});
+    } else if (vidPlayer) {
+      vidPlayer.pause();
+    }
+  }
+
+  if (modeInt && modeVid) {
+    modeInt.addEventListener("click", () => switchMode("interactive"));
+    modeVid.addEventListener("click", () => switchMode("video"));
+  }
+
+  renderLifecycle();
+  startLifecycleTimer();
+}
+
+const CARE_CYCLE_STAGES = [
+  {
+    num: "01",
+    actor: "Patient",
+    shortTitle: "Intake & Booking",
+    shortSub: "EN-84920 · 10:00 AM",
+    roleBadge: "PHASE 01 · PATIENT PORTAL & INTAKE",
+    headline: "Patient Overview & Clinic Appointment Scheduling",
+    story:
+      "Patient Muhammad Al-Shammari (EN-84920) opens the bilingual dashboard with protected 997 Emergency access and schedules a Geriatric Extended Care visit with Dr. Khalid Al-Qahtani.",
+    bullets: [
+      "Dashboard surfaces upcoming appointment, MRN badge, and conditional invoice alert",
+      "BookAppointmentScreen binds Dr. Khalid Al-Qahtani, 10:00 AM slot & clinical symptom chips",
+      "WCAG 2.1 AA touch targets (>= 48dp) with verified Cairo + Tajawal RTL typography"
+    ],
+    apiDoc: "POST /api/hospital/appointments  ->  BookingCubit -> Odoo Clinic Queue",
+    screens: [
+      { src: "assets/enaya/cycle/02_tab_overview.png", label: "Patient Portal & 997 Guard", wide: false, primary: false },
+      { src: "assets/enaya/cycle/09_book_appointment.png", label: "Appointment & Symptom Triage", wide: false, primary: true }
+    ]
+  },
+  {
+    num: "02",
+    actor: "Patient / Family",
+    shortTitle: "Home Care Request",
+    shortSub: "Nursing · Family ID",
+    roleBadge: "PHASE 02 · HOME HEALTH & FAMILY LINKAGE",
+    headline: "Home-Care Dispatch & Beneficiary Selection",
+    story:
+      "When outpatient care shifts home, patients or registered family members book bedside nursing, physiotherapy, or lab blood draws in a 3-step guided flow.",
+    bullets: [
+      "Selects between self or dependent relatives via integrated Family Profile",
+      "Chooses preferred clinical crew gender, visit date window & national address pin",
+      "Supports Mada, Apple Pay, POS on arrival, or approved Insurance pre-authorization"
+    ],
+    apiDoc: "POST /api/hospital/home-care/book  ->  Assigns Field Team & Vehicle",
+    screens: [
+      { src: "assets/enaya/cycle/care_02_home_care_booking.png", label: "Home Care Package & Family Switcher", wide: false, primary: true },
+      { src: "assets/enaya/cycle/02_tab_overview.png", label: "Live Home Care Status Card", wide: false, primary: false }
+    ]
+  },
+  {
+    num: "03",
+    actor: "Doctor",
+    shortTitle: "Cockpit & Queue",
+    shortSub: "6 Visits · 4 Ward Beds",
+    roleBadge: "PHASE 03 · ATTENDING PHYSICIAN WORKSTATION",
+    headline: "Doctor Control Cockpit & Live Clinic Consultations",
+    story:
+      "Bookings sync immediately into Dr. Khalid Al-Qahtani's desktop command center and mobile consultation queue, uniting outpatient triage and inpatient alerts.",
+    bullets: [
+      "Desktop cockpit displays live counts: 6 Clinic Consults, 4 Inpatients, 1 Critical Alert",
+      "Mobile Consultations queue shows EN-84920 symptoms before opening exam & lab orders",
+      "Quick access to High-Alert Meds Double-Check, Clinical KPIs & Home-Visit GPS"
+    ],
+    apiDoc: "GET /api/hospital/dashboard/stats + /appointments  ->  Real-Time Sync",
+    screens: [
+      { src: "assets/enaya/cycle/12_doctor_desktop_dashboard.png", label: "Doctor Desktop Cockpit", wide: true, primary: true },
+      { src: "assets/enaya/cycle/14_doctor_mobile_consultations.png", label: "Mobile Clinic Queue", wide: false, primary: true }
+    ]
+  },
+  {
+    num: "04",
+    actor: "Doctor / Rehab",
+    shortTitle: "Ward & Care Plan",
+    shortSub: "Room 204 · 65% Goal",
+    roleBadge: "PHASE 04 · EXTENDED CARE & MULTIDISCIPLINARY PLAN",
+    headline: "Inpatient Bedside Rounds & Shared Recovery Plan",
+    story:
+      "For extended-care admission (Room 204 - Bed 1), the Doctor tracks live BP/SpO2 alongside the shared multidisciplinary Care Plan (65% completion across Rehab & Nursing).",
+    bullets: [
+      "Doctor Inpatients tab streams vital signs (124/80 BP, 74 bpm, 98% SpO2) & active plan",
+      "CarePlanScreen unifies Physician supervision with Physiotherapy mobility goals",
+      "Interactive daily exercise checklist tracks completed home/ward rehabilitation tasks"
+    ],
+    apiDoc: "GET /api/hospital/care-plans/active + /extended-care/my-status",
+    screens: [
+      { src: "assets/enaya/cycle/care_04_doctor_inpatients.png", label: "Doctor Extended-Care Rounds", wide: false, primary: true },
+      { src: "assets/enaya/cycle/care_05_care_plan.png", label: "Multidisciplinary Recovery Plan", wide: false, primary: true }
+    ]
+  },
+  {
+    num: "05",
+    actor: "Nurse",
+    shortTitle: "Beds & Vitals",
+    shortSub: "BED-204 · SpO2 98%",
+    roleBadge: "PHASE 05 · NURSING STATION & BED TELEMETRY",
+    headline: "Ward Bed Map & Triple-Coded Vitals Recording",
+    story:
+      "Nurse Maryam Al-Salem monitors the 6-bed extended-care wing on desktop & tablet/mobile, inspects occupied beds, and logs bedside vital signs that update clinical thresholds.",
+    bullets: [
+      "Nurse Shift Cockpit links Morse Fall Risk, Braden Wound Care, Fluid Balance & Respiratory",
+      "Live Bed Map shows EN-84920 in BED-204, 3 other occupied beds & 2 sanitized vacant beds",
+      "Color-blind-safe triple-coded VitalBadges (icon + label + color) flag Hypertension"
+    ],
+    apiDoc: "GET /extended-care/beds + POST /vitals/record  ->  Triggers Clinical Alerts",
+    screens: [
+      { src: "assets/enaya/cycle/15_nurse_desktop_station.png", label: "Nurse Desktop Station", wide: true, primary: false },
+      { src: "assets/enaya/cycle/17_nurse_mobile_bed_map.png", label: "Hydrated Bed Map", wide: false, primary: true },
+      { src: "assets/enaya/cycle/18_nurse_mobile_vitals.png", label: "Vitals Capture Form", wide: false, primary: true }
+    ]
+  },
+  {
+    num: "06",
+    actor: "Pharmacy / EHR",
+    shortTitle: "Rx & Medical EHR",
+    shortSub: "RX/00501 · CBC Lab",
+    roleBadge: "PHASE 06 · E-PRESCRIPTIONS & PATIENT EHR VAULT",
+    headline: "Digital Prescriptions Synced with Patient EHR",
+    story:
+      "Ordered medications flow directly into PrescriptionsScreen and the Patient EHR Vault alongside diagnostic Blood Count and Kidney/Liver lab panels.",
+    bullets: [
+      "PrescriptionsScreen renders Amlodipine 5mg & Metformin 500mg dosages & refill counts",
+      "Patients request prescription refills per medication line directly from the phone",
+      "Unified EHR merges active prescriptions, CBC / Renal panels & Extended Care status"
+    ],
+    apiDoc: "GET /api/hospital/prescriptions + POST /prescriptions/refill-request",
+    screens: [
+      { src: "assets/enaya/cycle/care_06_prescriptions.png", label: "E-Prescriptions & Refills", wide: false, primary: true },
+      { src: "assets/enaya/cycle/04_tab_medical_record.png", label: "Patient EHR & Lab Panels", wide: false, primary: false }
+    ]
+  },
+  {
+    num: "07",
+    actor: "Discharge Team",
+    shortTitle: "Discharge Ready",
+    shortSub: "DSC/2601 · 75% Clear",
+    roleBadge: "PHASE 07 · SAFE HOSPITAL-TO-HOME TRANSITION",
+    headline: "Clinical Discharge Readiness & Family Training Gate",
+    story:
+      "Before patient discharge, physicians and nurses verify medication reconciliation, home equipment delivery, scheduled first home-nurse visit, and caregiver sign-off.",
+    bullets: [
+      "Visual readiness meter (75%) prevents premature discharge before safety checks",
+      "Confirms home oxygen/mobility equipment & post-discharge nursing schedule are locked",
+      "One-tap family readiness confirmation commits DSC/2026/02601 back to Odoo ERP"
+    ],
+    apiDoc: "POST /api/hospital/discharge-plans/confirm-readiness  ->  DSC/2026/02601",
+    screens: [
+      { src: "assets/enaya/cycle/care_07_discharge_plan.png", label: "Discharge Readiness Checklist", wide: false, primary: true },
+      { src: "assets/enaya/cycle/care_05_care_plan.png", label: "Linked Follow-Up Care Plan", wide: false, primary: false }
+    ]
+  },
+  {
+    num: "08",
+    actor: "Billing & Dark",
+    shortTitle: "ZATCA & Theme",
+    shortSub: "INV-0891 · WCAG AA",
+    roleBadge: "PHASE 08 · ZATCA SETTLEMENT & ACCESSIBLE UX",
+    headline: "ZATCA-Ready Financial Closure & High-Contrast Dark Mode",
+    story:
+      "All clinical encounters consolidate in My Invoices with VAT-compliant PDFs, Mada/Apple Pay checkout, and full High-Contrast Dark Mode for clinical night shifts.",
+    bullets: [
+      "Conditional Invoice Alert highlights INV-2026-0891 alongside historical paid receipts",
+      "Supports Mada, Apple Pay, and hospital accounting desk settlement flows",
+      "Full AR/EN RTL/LTR switching & WCAG 2.1 AA High-Contrast Dark Mode across screens"
+    ],
+    apiDoc: "POST /api/hospital/invoices/pay  ->  Settles Odoo Accounting Journal",
+    screens: [
+      { src: "assets/enaya/cycle/05_tab_invoices.png", label: "ZATCA Invoices & Checkout", wide: false, primary: true },
+      { src: "assets/enaya/cycle/11_dark_mode_overview.png", label: "High-Contrast Dark Mode", wide: false, primary: false }
+    ]
+  }
+];
+
+let ccActiveIdx = 0;
+let ccAutoTimer = null;
+let ccAutoPlaying = true;
+let ccViewMode = "interactive";
+
+function renderCareCycle() {
+  const stepsEl = document.getElementById("ccSteps");
+  const bodyEl = document.getElementById("ccStageBody");
+  if (!stepsEl || !bodyEl) return;
+
+  stepsEl.innerHTML = CARE_CYCLE_STAGES.map(
+    (s, idx) => `
+      <button class="lc-step-btn ${idx === ccActiveIdx ? "active" : ""}" type="button" role="tab" aria-selected="${idx === ccActiveIdx}" data-cc-step="${idx}">
+        <div class="lc-step-top">
+          <span class="lc-step-num">${s.num}</span>
+          <span class="lc-step-actor">${s.actor}</span>
+        </div>
+        <span class="lc-step-title">${s.shortTitle}</span>
+        <span class="lc-step-sub">${s.shortSub}</span>
+      </button>
+    `
+  ).join("");
+
+  const cur = CARE_CYCLE_STAGES[ccActiveIdx];
+  const screensHtml = cur.screens
+    .map(
+      (sc) => `
+      <div class="cc-screen-slot ${sc.wide ? "cc-screen-slot--wide" : ""} ${sc.primary ? "is-primary" : ""}">
+        <img src="${sc.src}" alt="${sc.label}" data-cc-zoom="${sc.src}" data-cc-cap="Enaya Care Cycle (${cur.num}) — ${sc.label}" />
+        <span class="cc-screen-label">${sc.label}</span>
+      </div>
+    `
+    )
+    .join("");
+
+  bodyEl.innerHTML = `
+    <div class="cc-narrative-card">
+      <div>
+        <span class="cc-role-pill">${cur.roleBadge}</span>
+        <h3 style="margin-top:10px;">${cur.headline}</h3>
+        <p style="margin-top:8px;">${cur.story}</p>
+        <ul class="cc-bullets">
+          ${cur.bullets.map((b) => `<li>${b}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="cc-api-box">
+        <span>Odoo ERP / BLoC State Sync</span>
+        <code>${cur.apiDoc}</code>
+      </div>
+    </div>
+    <div class="cc-screens-panel">${screensHtml}</div>
+  `;
+}
+
+function setCareCycleStep(idx, stopAuto) {
+  ccActiveIdx = (idx + CARE_CYCLE_STAGES.length) % CARE_CYCLE_STAGES.length;
+  if (stopAuto && ccAutoPlaying) {
+    ccAutoPlaying = false;
+    stopCareCycleTimer();
+    const btn = document.getElementById("ccAutoToggle");
+    if (btn) btn.textContent = "Play Cycle";
+  }
+  renderCareCycle();
+}
+
+function startCareCycleTimer() {
+  stopCareCycleTimer();
+  ccAutoTimer = setInterval(() => {
+    if (ccViewMode === "interactive" && ccAutoPlaying) {
+      setCareCycleStep(ccActiveIdx + 1, false);
+    }
+  }, 4500);
+}
+
+function stopCareCycleTimer() {
+  if (ccAutoTimer) {
+    clearInterval(ccAutoTimer);
+    ccAutoTimer = null;
+  }
+}
+
+function setupCareCycle() {
+  const stepsEl = document.getElementById("ccSteps");
+  const bodyEl = document.getElementById("ccStageBody");
+  const autoBtn = document.getElementById("ccAutoToggle");
+  const modeInt = document.getElementById("ccModeInteractive");
+  const modeVid = document.getElementById("ccModeVideo");
+  const intWrap = document.getElementById("ccInteractiveWrap");
+  const vidWrap = document.getElementById("ccVideoWrap");
+  const vidPlayer = document.getElementById("ccVideoPlayer");
+
+  if (!stepsEl) return;
+
+  stepsEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cc-step]");
+    if (!btn) return;
+    setCareCycleStep(Number(btn.dataset.ccStep), true);
+  });
+
+  bodyEl.addEventListener("click", (e) => {
+    const img = e.target.closest("[data-cc-zoom]");
+    if (!img) return;
+    if (ccAutoPlaying) {
+      ccAutoPlaying = false;
+      stopCareCycleTimer();
+      if (autoBtn) autoBtn.textContent = "Play Cycle";
+    }
+    openLightbox(img.dataset.ccZoom, img.dataset.ccCap);
+  });
+
+  if (autoBtn) {
+    autoBtn.addEventListener("click", () => {
+      ccAutoPlaying = !ccAutoPlaying;
+      autoBtn.textContent = ccAutoPlaying ? "Pause Cycle" : "Play Cycle";
+      if (ccAutoPlaying) {
+        startCareCycleTimer();
+      } else {
+        stopCareCycleTimer();
+      }
+    });
+  }
+
+  function switchCcMode(nextMode) {
+    ccViewMode = nextMode;
+    const isVid = nextMode === "video";
+    modeInt.classList.toggle("active", !isVid);
+    modeInt.setAttribute("aria-selected", String(!isVid));
+    modeVid.classList.toggle("active", isVid);
+    modeVid.setAttribute("aria-selected", String(isVid));
+    intWrap.hidden = isVid;
+    vidWrap.hidden = !isVid;
+    if (autoBtn) autoBtn.hidden = isVid;
+    if (isVid && vidPlayer) {
+      vidPlayer.currentTime = 0;
+      vidPlayer.play().catch(() => {});
+    } else if (vidPlayer) {
+      vidPlayer.pause();
+    }
+  }
+
+  if (modeInt && modeVid) {
+    modeInt.addEventListener("click", () => switchCcMode("interactive"));
+    modeVid.addEventListener("click", () => switchCcMode("video"));
+  }
+
+  renderCareCycle();
+  startCareCycleTimer();
+}
+
+renderProjects();
+setupCareCycle();
+setupLifecycle();
+setupInteractions();
