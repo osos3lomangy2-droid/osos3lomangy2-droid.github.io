@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:50:00Z",
+  "updatedAt": "2026-12-06T22:02:13Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -51,11 +51,13 @@
       "buildKind": "web_demo",
       "labelEn": "Dashboard Web",
       "labelAr": "لوحة العمليات لايف",
-      "downloadUrl": "./alameya-dashboard/",
+      "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/alameya-dashboard-latest/alameya-dashboard-web-latest.zip",
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-dashboard-latest",
       "repo": "osos3lomangy2-droid/alameya_dashboard",
       "status": "published",
-      "updatedAt": "2026-12-06T21:00:00Z"
+      "updatedAt": "2026-12-06T22:01:53Z",
+      "commitSha": "e15192eb30bae129a842fc27e348687e9eb84c36",
+      "assetSizeBytes": 16647801
     },
     "solarvision-ems": {
       "projectIndex": "03",
