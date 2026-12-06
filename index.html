@@ -7,7 +7,7 @@
   <meta name="description" content="Engineering portfolio of Osama Abdel-Nabi: multi-role healthcare platforms, field operations ecosystems, IoT management backends, and offline-first mobile tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -15,17 +15,18 @@
     <div class="container header-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>Osama Abdel-Nabi</span>
+        <span data-i18n="brand">Osama Abdel-Nabi</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#work">Selected Work</a>
-        <a href="#care-cycle">Care Lifecycle</a>
-        <a href="#lifecycle">Dispatch Lifecycle</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#contact">Contact</a>
+        <a href="#work" data-i18n="navWork">Selected Work</a>
+        <a href="#care-cycle" data-i18n="navCare">Care Lifecycle</a>
+        <a href="#lifecycle" data-i18n="navLifecycle">Dispatch Lifecycle</a>
+        <a href="#architecture" data-i18n="navArch">Architecture</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a href="cv.html" class="cv-link-pill">Printable CV</a>
+        <a href="cv.html" class="cv-link-pill" data-i18n="cvPill">Printable CV</a>
+        <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
       </div>
     </div>
@@ -34,34 +35,34 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="eyebrow">Software Engineer · Flutter, Node.js &amp; Odoo Systems</div>
-        <h1>Building production mobile ecosystems, field-service platforms, and backend APIs.</h1>
-        <p class="hero-summary">
+        <div class="eyebrow" data-i18n="heroEyebrow">Software Engineer · Flutter, Node.js &amp; Odoo Systems</div>
+        <h1 data-i18n="heroTitle">Building production mobile ecosystems, field-service platforms, and backend APIs.</h1>
+        <p class="hero-summary" data-i18n="heroSummary">
           I design and ship full-stack applications with clean architecture, strict state management, and automated test coverage — spanning healthcare platforms, multi-app dispatch systems, IoT inventory servers, and offline-first field utilities.
         </p>
         <div class="hero-actions">
-          <a href="#work" class="btn-primary">Selected Work</a>
-          <a href="cv.html" class="btn-secondary">Open CV / PDF</a>
-          <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary">GitHub Profile</a>
-          <button id="copyEmailHero" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com">Copy Email</button>
+          <a href="#work" class="btn-primary" data-i18n="ctaWork">Selected Work</a>
+          <a href="cv.html" class="btn-secondary" data-i18n="ctaCv">Open CV / PDF</a>
+          <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary" data-i18n="ctaGithub">GitHub Profile</a>
+          <button id="copyEmailHero" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com" data-i18n="copyEmail">Copy Email</button>
         </div>
 
         <div class="metrics-strip">
           <div class="metric-cell">
-            <div class="metric-value">5</div>
-            <div class="metric-label">Documented work systems across Healthcare, Field Service, IoT, GIS &amp; E-Commerce</div>
+            <div class="metric-value" data-i18n="m1Val">5</div>
+            <div class="metric-label" data-i18n="m1Lbl">Documented work systems across Healthcare, Field Service, IoT, GIS &amp; E-Commerce</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-value">3 Apps + Cloud</div>
-            <div class="metric-label">Unified maintenance ecosystem (Customer, Technician, Admin Cockpit &amp; Functions)</div>
+            <div class="metric-value" data-i18n="m2Val">3 Apps + Cloud</div>
+            <div class="metric-label" data-i18n="m2Lbl">Unified maintenance ecosystem (Customer, Technician, Admin Cockpit &amp; Functions)</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-value">40+ Endpoints</div>
-            <div class="metric-label">Custom Odoo ERP medical module &amp; Express 5 REST APIs with Swagger docs</div>
+            <div class="metric-value" data-i18n="m3Val">40+ Endpoints</div>
+            <div class="metric-label" data-i18n="m3Lbl">Custom Odoo ERP medical module &amp; Express 5 REST APIs with Swagger docs</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-value">68 Specs</div>
-            <div class="metric-label">Passing Jest + Supertest integration tests on SolarVision API + 70+ Flutter test files</div>
+            <div class="metric-value" data-i18n="m4Val">68 Specs</div>
+            <div class="metric-label" data-i18n="m4Lbl">Passing Jest + Supertest integration tests on SolarVision API + 70+ Flutter test files</div>
           </div>
         </div>
       </div>
@@ -71,10 +72,10 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Case Studies</div>
-            <h2 class="section-title">Selected Engineering Work</h2>
+            <div class="section-kicker" data-i18n="workKicker">Case Studies</div>
+            <h2 class="section-title" data-i18n="workTitle">Selected Engineering Work</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="workDesc">
             Switch between screens or play the recorded demo video directly inside each system viewport.
           </p>
         </div>
@@ -87,20 +88,20 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Clinical Workflow Architecture · Enaya Hospital</div>
-            <h2 class="section-title">End-to-End Care Lifecycle</h2>
+            <div class="section-kicker" data-i18n="careKicker">Clinical Workflow Architecture · Enaya Hospital</div>
+            <h2 class="section-title" data-i18n="careTitle">End-to-End Care Lifecycle</h2>
           </div>
           <div class="lifecycle-controls">
             <div class="segmented-control" role="tablist" aria-label="Care lifecycle view mode">
-              <button id="ccModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true">Interactive Walkthrough</button>
-              <button id="ccModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false">Full Video (35s)</button>
+              <button id="ccModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true" data-i18n="careModeInteractive">Interactive Walkthrough</button>
+              <button id="ccModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="careModeVideo">Full Video (35s)</button>
             </div>
             <button id="ccAutoToggle" class="btn-secondary lc-play-btn" type="button">Pause Cycle</button>
           </div>
         </div>
 
-        <p class="lifecycle-intro">
-          Step through the complete hospital &amp; extended-care continuum for patient <code>EN-84920</code> across Patient Portal, Clinic Doctor Cockpit, Nursing Station, E-Prescriptions, Discharge Readiness, and ZATCA Settlement — backed by 40+ Odoo ERP REST endpoints.
+        <p class="lifecycle-intro" data-i18n="careIntro">
+          Step through the complete hospital &amp; extended-care continuum for patient EN-84920 across Patient Portal, Clinic Doctor Cockpit, Nursing Station, E-Prescriptions, Discharge Readiness, and ZATCA Settlement — backed by 40+ Odoo ERP REST endpoints.
         </p>
 
         <div id="ccInteractiveWrap" class="lifecycle-shell">
@@ -113,7 +114,7 @@
             <video id="ccVideoPlayer" src="assets/enaya/care_cycle_full.mp4" controls muted loop playsinline preload="metadata"></video>
           </div>
           <div class="media-caption">
-            <span>Complete 8-Phase Clinical Care Walkthrough (Intake -> Doctor -> Care Plan -> Nurse Bed/Vitals -> Rx -> Discharge -> ZATCA)</span>
+            <span data-i18n="careVideoCap">Complete 8-Phase Clinical Care Walkthrough (Intake -> Doctor -> Care Plan -> Nurse Bed/Vitals -> Rx -> Discharge -> ZATCA)</span>
             <span>assets/enaya/care_cycle_full.mp4</span>
           </div>
         </div>
@@ -124,20 +125,20 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Synchronized System Architecture</div>
-            <h2 class="section-title">End-to-End Dispatch Lifecycle</h2>
+            <div class="section-kicker" data-i18n="lcKicker">Synchronized System Architecture</div>
+            <h2 class="section-title" data-i18n="lcTitle">End-to-End Dispatch Lifecycle</h2>
           </div>
           <div class="lifecycle-controls">
             <div class="segmented-control" role="tablist" aria-label="Lifecycle view mode">
-              <button id="lcModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true">Interactive Flow</button>
-              <button id="lcModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false">Recorded Videos (5)</button>
+              <button id="lcModeInteractive" class="seg-btn active" type="button" role="tab" aria-selected="true" data-i18n="lcModeInteractive">Interactive Flow</button>
+              <button id="lcModeVideo" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="lcModeVideo">Recorded Videos (5)</button>
             </div>
             <button id="lcAutoToggle" class="btn-secondary lc-play-btn" type="button">Pause Cycle</button>
           </div>
         </div>
 
-        <p class="lifecycle-intro">
-          Follow a single maintenance order (<code>#REQ-8841</code>) in real time across the Customer App, Dispatcher Web Cockpit, and Field Technician App — from choosing the <code>10:00 - 12:00</code> slot through smart distance/specialty matching, Gantt scheduling, live GPS arrival tracking, itemized work-order pricing, and ZATCA QR billing.
+        <p class="lifecycle-intro" data-i18n="lcIntro">
+          Follow a single maintenance order (#REQ-8841) in real time across the Customer App, Dispatcher Web Cockpit, and Field Technician App — from choosing the 10:00 - 12:00 slot through smart distance/specialty matching, Gantt scheduling, live GPS arrival tracking, itemized work-order pricing, and ZATCA QR billing.
         </p>
 
         <div id="lcInteractiveWrap" class="lifecycle-shell">
@@ -165,19 +166,19 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <div class="section-kicker">Capabilities</div>
-            <h2 class="section-title">Technical Architecture &amp; Tooling</h2>
+            <div class="section-kicker" data-i18n="archKicker">Capabilities</div>
+            <h2 class="section-title" data-i18n="archTitle">Technical Architecture &amp; Tooling</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="archDesc">
             Technologies verified directly across the production repositories above.
           </p>
         </div>
 
         <div class="capabilities-grid">
           <div class="capability-card">
-            <h3>Mobile &amp; Desktop Clients</h3>
-            <p>Feature-first Clean Architecture applications supporting Android, iOS, Web, and Windows Desktop.</p>
-            <ul class="capability-list">
+            <h3 data-i18n="cap1Title">Mobile &amp; Desktop Clients</h3>
+            <p data-i18n="cap1Desc">Feature-first Clean Architecture applications supporting Android, iOS, Web, and Windows Desktop.</p>
+            <ul class="capability-list" id="cap1List">
               <li>Flutter &amp; Dart (3.8 - 3.12)</li>
               <li>BLoC / Cubit &amp; Equatable</li>
               <li>GetIt &amp; Injectable DI</li>
@@ -189,9 +190,9 @@
           </div>
 
           <div class="capability-card">
-            <h3>Backend, ERP &amp; Cloud</h3>
-            <p>Structured REST services, custom ERP modules, and serverless event triggers.</p>
-            <ul class="capability-list">
+            <h3 data-i18n="cap2Title">Backend, ERP &amp; Cloud</h3>
+            <p data-i18n="cap2Desc">Structured REST services, custom ERP modules, and serverless event triggers.</p>
+            <ul class="capability-list" id="cap2List">
               <li>Node.js &amp; Express 5</li>
               <li>MongoDB &amp; Mongoose</li>
               <li>Odoo ERP Custom Modules (Python / XML)</li>
@@ -203,9 +204,9 @@
           </div>
 
           <div class="capability-card">
-            <h3>Security, Payments &amp; Quality</h3>
-            <p>Hardened authentication, compliance workflows, and automated regression suites.</p>
-            <ul class="capability-list">
+            <h3 data-i18n="cap3Title">Security, Payments &amp; Quality</h3>
+            <p data-i18n="cap3Desc">Hardened authentication, compliance workflows, and automated regression suites.</p>
+            <ul class="capability-list" id="cap3List">
               <li>Argon2 Password Hashing &amp; JWT Rotation</li>
               <li>Fine-Grained RBAC Permissions</li>
               <li>Zod Schema Validation &amp; Helmet</li>
@@ -223,14 +224,14 @@
       <div class="container">
         <div class="contact-box">
           <div>
-            <h2>Available for Software Engineering Roles</h2>
-            <p>Open to Flutter, Mobile Systems, and Full-Stack opportunities. Reach out directly or inspect the source repositories.</p>
+            <h2 data-i18n="contactTitle">Available for Software Engineering Roles</h2>
+            <p data-i18n="contactDesc">Open to Flutter, Mobile Systems, and Full-Stack opportunities. Reach out directly or inspect the source repositories.</p>
           </div>
           <div class="contact-actions">
             <a href="mailto:osos3lomangy2@gmail.com" class="btn-primary">osos3lomangy2@gmail.com</a>
-            <button id="copyEmailFooter" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com">Copy Email</button>
-            <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary">GitHub</a>
-            <a href="cv.html" class="btn-secondary">Printable CV</a>
+            <button id="copyEmailFooter" class="btn-secondary" type="button" data-email="osos3lomangy2@gmail.com" data-i18n="copyEmailFooter">Copy Email</button>
+            <a href="https://github.com/osos3lomangy2-droid" target="_blank" rel="noopener" class="btn-secondary" data-i18n="githubBtn">GitHub</a>
+            <a href="cv.html" class="btn-secondary" data-i18n="cvBtn">Printable CV</a>
           </div>
         </div>
       </div>
@@ -238,20 +239,21 @@
   </main>
 
   <footer class="container site-footer">
-    <span>Osama Abdel-Nabi — Engineering Portfolio</span>
-    <span>Built from verified project repositories &amp; automated captures</span>
+    <span data-i18n="footerLeft">Osama Abdel-Nabi — Engineering Portfolio</span>
+    <span data-i18n="footerRight">Built from verified project repositories &amp; automated captures</span>
   </footer>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <div class="lightbox-inner">
       <div class="lightbox-bar">
         <span id="lightboxCaption"></span>
-        <button id="lightboxClose" class="lightbox-close" type="button">Close (Esc)</button>
+        <button id="lightboxClose" class="lightbox-close" type="button" data-i18n="lightboxClose">Close (Esc)</button>
       </div>
       <img id="lightboxImg" src="" alt="" />
     </div>
   </div>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

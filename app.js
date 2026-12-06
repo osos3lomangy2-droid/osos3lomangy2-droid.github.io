@@ -379,12 +379,66 @@ const PROJECTS = [
 ];
 
 const activeMediaState = {};
+let currentLang = localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en";
+let lcActiveVidIdx = 0;
+
+const EN_STATIC_UI = {};
+const EN_META = {
+  title: document.title,
+  description: document.querySelector('meta[name="description"]')?.getAttribute("content") || ""
+};
+const EN_CAP_LISTS = {};
+
+function snapshotEnglishBaseline() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    EN_STATIC_UI[el.dataset.i18n] = el.textContent;
+  });
+  ["cap1List", "cap2List", "cap3List"].forEach((id) => {
+    const ul = document.getElementById(id);
+    if (ul) {
+      EN_CAP_LISTS[id] = Array.from(ul.querySelectorAll("li")).map((li) => li.textContent);
+    }
+  });
+}
+
+function getUiStr(key, fallback) {
+  if (currentLang === "ar" && window.PORTFOLIO_AR?.ui?.[key] !== undefined) {
+    return window.PORTFOLIO_AR.ui[key];
+  }
+  return EN_STATIC_UI[key] !== undefined ? EN_STATIC_UI[key] : fallback;
+}
+
+function getLocalizedProject(proj) {
+  if (currentLang !== "ar") return proj;
+  const tr = window.PORTFOLIO_AR?.projects?.[proj.index];
+  if (!tr) return proj;
+  return {
+    ...proj,
+    domain: tr.domain || proj.domain,
+    title: tr.title || proj.title,
+    summary: tr.summary || proj.summary,
+    facts: tr.facts || proj.facts,
+    repos: proj.repos.map((r, i) => ({ ...r, label: tr.repos?.[i] || r.label })),
+    scopeNote: tr.scopeNote !== undefined ? tr.scopeNote : proj.scopeNote,
+    media: proj.media.map((m, i) => ({
+      ...m,
+      label: tr.media?.[i]?.label || m.label,
+      caption: tr.media?.[i]?.caption || m.caption
+    }))
+  };
+}
 
 function renderProjects() {
   const container = document.getElementById("projectsContainer");
   container.innerHTML = "";
 
-  PROJECTS.forEach((proj, pIdx) => {
+  const prefix = currentLang === "ar" ? getUiStr("projectPrefix", "مشروع") : "PROJECT";
+  const expandLabel = currentLang === "ar" ? getUiStr("expandBtn", "تكبير") : "Expand";
+  const badgeText = getUiStr("videoBadge", "MP4");
+
+  PROJECTS.forEach((rawProj, pIdx) => {
+    const proj = getLocalizedProject(rawProj);
+    const savedMediaIdx = activeMediaState[pIdx] || 0;
     const article = document.createElement("article");
     article.className = "case-study";
 
@@ -400,10 +454,10 @@ function renderProjects() {
       .map((m, mIdx) => {
         const preview =
           m.kind === "video"
-            ? `<div class="thumb-preview"><span class="thumb-video-badge">MP4</span></div>`
+            ? `<div class="thumb-preview"><span class="thumb-video-badge">${badgeText}</span></div>`
             : `<div class="thumb-preview">${m.srcs.slice(0, 3).map((s) => `<img src="${s}" alt="" loading="lazy" />`).join("")}</div>`;
         return `
-          <button type="button" class="thumb-btn ${mIdx === 0 ? "active" : ""}" data-proj="${pIdx}" data-media="${mIdx}">
+          <button type="button" class="thumb-btn ${mIdx === savedMediaIdx ? "active" : ""}" data-proj="${pIdx}" data-media="${mIdx}">
             ${preview}
             <span class="thumb-label">${m.label}</span>
           </button>`;
@@ -413,7 +467,7 @@ function renderProjects() {
     article.innerHTML = `
       <div class="case-info">
         <div class="case-meta">
-          <span class="case-index">PROJECT ${proj.index}</span>
+          <span class="case-index">${prefix} ${proj.index}</span>
           <span class="case-domain">${proj.domain}</span>
         </div>
         <h3 class="case-title">${proj.title}</h3>
@@ -426,7 +480,7 @@ function renderProjects() {
       <div class="media-panel">
         <div class="media-toolbar">
           <span class="media-toolbar-title" id="route-${pIdx}"></span>
-          <button type="button" class="zoom-btn" data-zoom-proj="${pIdx}">Expand</button>
+          <button type="button" class="zoom-btn" data-zoom-proj="${pIdx}">${expandLabel}</button>
         </div>
         <div class="media-stage" id="stage-${pIdx}"></div>
         <div class="thumb-strip">${thumbsHtml}</div>
@@ -438,12 +492,12 @@ function renderProjects() {
     `;
 
     container.appendChild(article);
-    setMedia(pIdx, 0);
+    setMedia(pIdx, savedMediaIdx);
   });
 }
 
 function setMedia(projIdx, mediaIdx) {
-  const proj = PROJECTS[projIdx];
+  const proj = getLocalizedProject(PROJECTS[projIdx]);
   const item = proj.media[mediaIdx];
   activeMediaState[projIdx] = mediaIdx;
 
@@ -519,9 +573,10 @@ function setupInteractions() {
     if (zoom) {
       const pIdx = Number(zoom.dataset.zoomProj);
       const mIdx = activeMediaState[pIdx] || 0;
-      const item = PROJECTS[pIdx].media[mIdx];
+      const proj = getLocalizedProject(PROJECTS[pIdx]);
+      const item = proj.media[mIdx];
       if (item.kind !== "video") {
-        openLightbox(item.srcs[0], `${PROJECTS[pIdx].title} — ${item.caption}`);
+        openLightbox(item.srcs[0], `${proj.title} — ${item.caption}`);
       }
     }
   });
@@ -538,15 +593,21 @@ function setupInteractions() {
   const saved = localStorage.getItem("portfolio_theme") || "light";
   if (saved === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
-    toggleBtn.textContent = "Light";
   }
   toggleBtn.addEventListener("click", () => {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
     const next = isDark ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     localStorage.setItem("portfolio_theme", next);
-    toggleBtn.textContent = next === "dark" ? "Light" : "Dark";
+    updateThemeButtonText();
   });
+
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    });
+  }
 
   ["copyEmailHero", "copyEmailFooter"].forEach((id) => {
     const btn = document.getElementById(id);
@@ -554,9 +615,11 @@ function setupInteractions() {
     btn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(btn.dataset.email);
-        const prev = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(() => (btn.textContent = prev), 1800);
+        const key = id === "copyEmailHero" ? "copyEmail" : "copyEmailFooter";
+        btn.textContent = currentLang === "ar" ? getUiStr("copied", "تم النسخ") : "Copied";
+        setTimeout(() => {
+          btn.textContent = getUiStr(key, "Copy Email");
+        }, 1800);
       } catch {
         window.location.href = `mailto:${btn.dataset.email}`;
       }
@@ -728,14 +791,32 @@ let lcAutoTimer = null;
 let lcAutoPlaying = true;
 let lcViewMode = "interactive";
 
+function getLocalizedLifecycleStage(raw, idx) {
+  if (currentLang !== "ar") return raw;
+  const tr = window.PORTFOLIO_AR?.lifecycleStages?.[idx];
+  if (!tr) return raw;
+  return {
+    ...raw,
+    actor: tr.actor || raw.actor,
+    shortTitle: tr.shortTitle || raw.shortTitle,
+    shortSub: tr.shortSub || raw.shortSub,
+    cust: { ...raw.cust, badge: tr.custBadge || raw.cust.badge, foot: tr.custFoot || raw.cust.foot },
+    dash: { ...raw.dash, badge: tr.dashBadge || raw.dash.badge, foot: tr.dashFoot || raw.dash.foot },
+    tech: { ...raw.tech, badge: tr.techBadge || raw.tech.badge, foot: tr.techFoot || raw.tech.foot },
+    headline: tr.headline || raw.headline,
+    description: tr.description || raw.description
+  };
+}
+
 function renderLifecycle() {
   const stepsEl = document.getElementById("lcSteps");
   const gridEl = document.getElementById("lcStageGrid");
   const telEl = document.getElementById("lcTelemetry");
   if (!stepsEl || !gridEl || !telEl) return;
 
-  stepsEl.innerHTML = LIFECYCLE_STAGES.map(
-    (s, idx) => `
+  stepsEl.innerHTML = LIFECYCLE_STAGES.map((raw, idx) => {
+    const s = getLocalizedLifecycleStage(raw, idx);
+    return `
       <button class="lc-step-btn ${idx === lcActiveIdx ? "active" : ""}" type="button" role="tab" aria-selected="${idx === lcActiveIdx}" data-lc-step="${idx}">
         <div class="lc-step-top">
           <span class="lc-step-num">${s.num}</span>
@@ -744,14 +825,17 @@ function renderLifecycle() {
         <span class="lc-step-title">${s.shortTitle}</span>
         <span class="lc-step-sub">${s.shortSub}</span>
       </button>
-    `
-  ).join("");
+    `;
+  }).join("");
 
-  const cur = LIFECYCLE_STAGES[lcActiveIdx];
+  const cur = getLocalizedLifecycleStage(LIFECYCLE_STAGES[lcActiveIdx], lcActiveIdx);
+  const actorTitles = currentLang === "ar"
+    ? window.PORTFOLIO_AR.ui.actors
+    : { cust: "Customer App (Flutter)", dash: "Coordinator Web Cockpit", tech: "Technician App (Flutter)" };
   const cards = [
-    { key: "cust", title: "Customer App (Flutter)", wide: false, data: cur.cust },
-    { key: "dash", title: "Coordinator Web Cockpit", wide: true, data: cur.dash },
-    { key: "tech", title: "Technician App (Flutter)", wide: false, data: cur.tech }
+    { key: "cust", title: actorTitles.cust, wide: false, data: cur.cust },
+    { key: "dash", title: actorTitles.dash, wide: true, data: cur.dash },
+    { key: "tech", title: actorTitles.tech, wide: false, data: cur.tech }
   ];
 
   gridEl.innerHTML = cards
@@ -771,13 +855,17 @@ function renderLifecycle() {
     )
     .join("");
 
+  const fsLabel = currentLang === "ar"
+    ? getUiStr("firestoreLabel", "حالة Firestore والانتقال المتزامن")
+    : "Synchronized Firestore & Domain Transition";
+
   telEl.innerHTML = `
     <div class="lc-tel-narrative">
       <strong>${cur.headline}</strong>
       <p>${cur.description}</p>
     </div>
     <div class="lc-tel-code">
-      <span class="lc-tel-code-label">Synchronized Firestore &amp; Domain Transition</span>
+      <span class="lc-tel-code-label">${fsLabel}</span>
       <code>${cur.firestoreDoc}</code>
     </div>
   `;
@@ -789,7 +877,7 @@ function setLifecycleStep(idx, stopAuto) {
     lcAutoPlaying = false;
     stopLifecycleTimer();
     const btn = document.getElementById("lcAutoToggle");
-    if (btn) btn.textContent = "Play Cycle";
+    if (btn) btn.textContent = currentLang === "ar" ? getUiStr("lcPlay", "تشغيل العرض") : "Play Cycle";
   }
   renderLifecycle();
 }
@@ -838,6 +926,38 @@ const LC_VIDEO_CHAPTERS = [
   }
 ];
 
+function getLocalizedLifecycleChapter(ch, idx) {
+  if (currentLang !== "ar") return ch;
+  const tr = window.PORTFOLIO_AR?.lifecycleChapters?.[idx];
+  return tr ? { ...ch, label: tr.label || ch.label, caption: tr.caption || ch.caption } : ch;
+}
+
+function renderLifecycleChapters(shouldPlay) {
+  const chaptersEl = document.getElementById("lcVideoChapters");
+  const vidPlayer = document.getElementById("lcVideoPlayer");
+  const vidCapEl = document.getElementById("lcVideoCaption");
+  const vidPathEl = document.getElementById("lcVideoPath");
+  if (!chaptersEl) return;
+
+  chaptersEl.innerHTML = LC_VIDEO_CHAPTERS.map((raw, idx) => {
+    const ch = getLocalizedLifecycleChapter(raw, idx);
+    return `<button type="button" class="lc-chapter-btn ${idx === lcActiveVidIdx ? "active" : ""}" role="tab" aria-selected="${idx === lcActiveVidIdx}" data-lc-vid="${idx}">${ch.label}</button>`;
+  }).join("");
+
+  const cur = getLocalizedLifecycleChapter(LC_VIDEO_CHAPTERS[lcActiveVidIdx], lcActiveVidIdx);
+  if (vidPlayer && cur) {
+    if (vidPlayer.getAttribute("src") !== cur.src) {
+      vidPlayer.src = cur.src;
+    }
+    if (vidCapEl) vidCapEl.textContent = cur.caption;
+    if (vidPathEl) vidPathEl.textContent = cur.src;
+    if (shouldPlay) {
+      vidPlayer.currentTime = 0;
+      vidPlayer.play().catch(() => {});
+    }
+  }
+}
+
 function setupLifecycle() {
   const stepsEl = document.getElementById("lcSteps");
   const gridEl = document.getElementById("lcStageGrid");
@@ -848,40 +968,16 @@ function setupLifecycle() {
   const vidWrap = document.getElementById("lcVideoWrap");
   const vidPlayer = document.getElementById("lcVideoPlayer");
   const chaptersEl = document.getElementById("lcVideoChapters");
-  const vidCapEl = document.getElementById("lcVideoCaption");
-  const vidPathEl = document.getElementById("lcVideoPath");
 
   if (!stepsEl) return;
 
-  function setLifecycleVideo(idx, shouldPlay) {
-    const ch = LC_VIDEO_CHAPTERS[idx];
-    if (!ch || !vidPlayer) return;
-    if (chaptersEl) {
-      chaptersEl.querySelectorAll(".lc-chapter-btn").forEach((btn, i) => {
-        btn.classList.toggle("active", i === idx);
-        btn.setAttribute("aria-selected", String(i === idx));
-      });
-    }
-    if (vidPlayer.getAttribute("src") !== ch.src) {
-      vidPlayer.src = ch.src;
-    }
-    if (vidCapEl) vidCapEl.textContent = ch.caption;
-    if (vidPathEl) vidPathEl.textContent = ch.src;
-    if (shouldPlay) {
-      vidPlayer.currentTime = 0;
-      vidPlayer.play().catch(() => {});
-    }
-  }
-
   if (chaptersEl) {
-    chaptersEl.innerHTML = LC_VIDEO_CHAPTERS.map(
-      (ch, idx) =>
-        `<button type="button" class="lc-chapter-btn ${idx === 0 ? "active" : ""}" role="tab" aria-selected="${idx === 0}" data-lc-vid="${idx}">${ch.label}</button>`
-    ).join("");
+    renderLifecycleChapters(false);
     chaptersEl.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-lc-vid]");
       if (!btn) return;
-      setLifecycleVideo(Number(btn.dataset.lcVid), true);
+      lcActiveVidIdx = Number(btn.dataset.lcVid);
+      renderLifecycleChapters(true);
     });
   }
 
@@ -897,7 +993,7 @@ function setupLifecycle() {
     if (lcAutoPlaying) {
       lcAutoPlaying = false;
       stopLifecycleTimer();
-      if (autoBtn) autoBtn.textContent = "Play Cycle";
+      if (autoBtn) autoBtn.textContent = currentLang === "ar" ? getUiStr("lcPlay", "تشغيل العرض") : "Play Cycle";
     }
     openLightbox(img.dataset.lcZoom, img.dataset.lcCap);
   });
@@ -905,7 +1001,9 @@ function setupLifecycle() {
   if (autoBtn) {
     autoBtn.addEventListener("click", () => {
       lcAutoPlaying = !lcAutoPlaying;
-      autoBtn.textContent = lcAutoPlaying ? "Pause Cycle" : "Play Cycle";
+      autoBtn.textContent = lcAutoPlaying
+        ? (currentLang === "ar" ? getUiStr("lcPause", "إيقاف العرض") : "Pause Cycle")
+        : (currentLang === "ar" ? getUiStr("lcPlay", "تشغيل العرض") : "Play Cycle");
       if (lcAutoPlaying) {
         startLifecycleTimer();
       } else {
@@ -1110,13 +1208,31 @@ let ccAutoTimer = null;
 let ccAutoPlaying = true;
 let ccViewMode = "interactive";
 
+function getLocalizedCareStage(raw, idx) {
+  if (currentLang !== "ar") return raw;
+  const tr = window.PORTFOLIO_AR?.careStages?.[idx];
+  if (!tr) return raw;
+  return {
+    ...raw,
+    actor: tr.actor || raw.actor,
+    shortTitle: tr.shortTitle || raw.shortTitle,
+    shortSub: tr.shortSub || raw.shortSub,
+    roleBadge: tr.roleBadge || raw.roleBadge,
+    headline: tr.headline || raw.headline,
+    story: tr.story || raw.story,
+    bullets: tr.bullets || raw.bullets,
+    screens: raw.screens.map((sc, i) => ({ ...sc, label: tr.screens?.[i] || sc.label }))
+  };
+}
+
 function renderCareCycle() {
   const stepsEl = document.getElementById("ccSteps");
   const bodyEl = document.getElementById("ccStageBody");
   if (!stepsEl || !bodyEl) return;
 
-  stepsEl.innerHTML = CARE_CYCLE_STAGES.map(
-    (s, idx) => `
+  stepsEl.innerHTML = CARE_CYCLE_STAGES.map((raw, idx) => {
+    const s = getLocalizedCareStage(raw, idx);
+    return `
       <button class="lc-step-btn ${idx === ccActiveIdx ? "active" : ""}" type="button" role="tab" aria-selected="${idx === ccActiveIdx}" data-cc-step="${idx}">
         <div class="lc-step-top">
           <span class="lc-step-num">${s.num}</span>
@@ -1125,20 +1241,25 @@ function renderCareCycle() {
         <span class="lc-step-title">${s.shortTitle}</span>
         <span class="lc-step-sub">${s.shortSub}</span>
       </button>
-    `
-  ).join("");
+    `;
+  }).join("");
 
-  const cur = CARE_CYCLE_STAGES[ccActiveIdx];
+  const cur = getLocalizedCareStage(CARE_CYCLE_STAGES[ccActiveIdx], ccActiveIdx);
+  const capPrefix = currentLang === "ar" ? "دورة عناية" : "Enaya Care Cycle";
   const screensHtml = cur.screens
     .map(
       (sc) => `
       <div class="cc-screen-slot ${sc.wide ? "cc-screen-slot--wide" : ""} ${sc.primary ? "is-primary" : ""}">
-        <img src="${sc.src}" alt="${sc.label}" data-cc-zoom="${sc.src}" data-cc-cap="Enaya Care Cycle (${cur.num}) — ${sc.label}" />
+        <img src="${sc.src}" alt="${sc.label}" data-cc-zoom="${sc.src}" data-cc-cap="${capPrefix} (${cur.num}) — ${sc.label}" />
         <span class="cc-screen-label">${sc.label}</span>
       </div>
     `
     )
     .join("");
+
+  const odooLabel = currentLang === "ar"
+    ? getUiStr("odooLabel", "مزامنة Odoo ERP / BLoC")
+    : "Odoo ERP / BLoC State Sync";
 
   bodyEl.innerHTML = `
     <div class="cc-narrative-card">
@@ -1151,7 +1272,7 @@ function renderCareCycle() {
         </ul>
       </div>
       <div class="cc-api-box">
-        <span>Odoo ERP / BLoC State Sync</span>
+        <span>${odooLabel}</span>
         <code>${cur.apiDoc}</code>
       </div>
     </div>
@@ -1165,7 +1286,7 @@ function setCareCycleStep(idx, stopAuto) {
     ccAutoPlaying = false;
     stopCareCycleTimer();
     const btn = document.getElementById("ccAutoToggle");
-    if (btn) btn.textContent = "Play Cycle";
+    if (btn) btn.textContent = currentLang === "ar" ? getUiStr("carePlay", "تشغيل العرض") : "Play Cycle";
   }
   renderCareCycle();
 }
@@ -1210,7 +1331,7 @@ function setupCareCycle() {
     if (ccAutoPlaying) {
       ccAutoPlaying = false;
       stopCareCycleTimer();
-      if (autoBtn) autoBtn.textContent = "Play Cycle";
+      if (autoBtn) autoBtn.textContent = currentLang === "ar" ? getUiStr("carePlay", "تشغيل العرض") : "Play Cycle";
     }
     openLightbox(img.dataset.ccZoom, img.dataset.ccCap);
   });
@@ -1218,7 +1339,9 @@ function setupCareCycle() {
   if (autoBtn) {
     autoBtn.addEventListener("click", () => {
       ccAutoPlaying = !ccAutoPlaying;
-      autoBtn.textContent = ccAutoPlaying ? "Pause Cycle" : "Play Cycle";
+      autoBtn.textContent = ccAutoPlaying
+        ? (currentLang === "ar" ? getUiStr("carePause", "إيقاف العرض") : "Pause Cycle")
+        : (currentLang === "ar" ? getUiStr("carePlay", "تشغيل العرض") : "Play Cycle");
       if (ccAutoPlaying) {
         startCareCycleTimer();
       } else {
@@ -1254,7 +1377,74 @@ function setupCareCycle() {
   startCareCycleTimer();
 }
 
+function updateThemeButtonText() {
+  const toggleBtn = document.getElementById("themeToggle");
+  if (!toggleBtn) return;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (currentLang === "ar") {
+    toggleBtn.textContent = isDark ? getUiStr("themeLight", "فاتح") : getUiStr("themeDark", "داكن");
+  } else {
+    toggleBtn.textContent = isDark ? "Light" : "Dark";
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = lang === "ar" ? "ar" : "en";
+  localStorage.setItem("portfolio_lang", currentLang);
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  const ar = window.PORTFOLIO_AR;
+  document.title = currentLang === "ar" && ar?.meta?.title ? ar.meta.title : EN_META.title;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) {
+    metaDesc.setAttribute("content", currentLang === "ar" && ar?.meta?.description ? ar.meta.description : EN_META.description);
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    el.textContent = getUiStr(key, el.textContent);
+  });
+
+  ["cap1List", "cap2List", "cap3List"].forEach((id) => {
+    const ul = document.getElementById(id);
+    if (!ul) return;
+    const items = currentLang === "ar" && ar?.ui?.[id.replace("List", "Items")]
+      ? ar.ui[id.replace("List", "Items")]
+      : EN_CAP_LISTS[id];
+    if (items) {
+      ul.innerHTML = items.map((item) => `<li>${item}</li>`).join("");
+    }
+  });
+
+  const langBtn = document.getElementById("langToggle");
+  if (langBtn) {
+    langBtn.textContent = currentLang === "ar" ? "EN" : "العربية";
+  }
+
+  const ccBtn = document.getElementById("ccAutoToggle");
+  if (ccBtn) {
+    ccBtn.textContent = ccAutoPlaying
+      ? (currentLang === "ar" ? getUiStr("carePause", "إيقاف العرض") : "Pause Cycle")
+      : (currentLang === "ar" ? getUiStr("carePlay", "تشغيل العرض") : "Play Cycle");
+  }
+  const lcBtn = document.getElementById("lcAutoToggle");
+  if (lcBtn) {
+    lcBtn.textContent = lcAutoPlaying
+      ? (currentLang === "ar" ? getUiStr("lcPause", "إيقاف العرض") : "Pause Cycle")
+      : (currentLang === "ar" ? getUiStr("lcPlay", "تشغيل العرض") : "Play Cycle");
+  }
+
+  updateThemeButtonText();
+  renderProjects();
+  renderCareCycle();
+  renderLifecycle();
+  renderLifecycleChapters(false);
+}
+
+snapshotEnglishBaseline();
 renderProjects();
 setupCareCycle();
 setupLifecycle();
 setupInteractions();
+applyLanguage(currentLang);
