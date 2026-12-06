@@ -440,6 +440,40 @@ const PROJECTS = [
 const activeMediaState = {};
 let currentLang = localStorage.getItem("portfolio_lang") === "ar" ? "ar" : "en";
 let lcActiveVidIdx = 0;
+let LIVE_RELEASES = {};
+
+function renderProjectReleasesHtml(projectIndex) {
+  const entries = Object.values(LIVE_RELEASES).filter((r) => r.projectIndex === projectIndex);
+  if (!entries.length) return "";
+  const pills = entries
+    .map((r) => {
+      const isPublished = r.status === "published";
+      const label = currentLang === "ar" ? r.labelAr || r.labelEn : r.labelEn;
+      const href = isPublished ? r.downloadUrl || r.releaseUrl : r.releaseUrl || "#";
+      const arrow = r.buildKind === "web_demo" ? "↗" : isPublished ? "↓" : "↗";
+      const statusCls = isPublished ? "" : "is-pending";
+      const title = isPublished
+        ? `Release v${r.version}${r.updatedAt ? ` (${r.updatedAt.slice(0, 10)})` : ""}`
+        : `Linked release (${r.releaseTag}) — triggers on version bump`;
+      return `<a class="release-pill ${statusCls}" href="${href}" target="_blank" rel="noopener" title="${title}"><span class="release-dot"></span><span>${label}</span><span class="release-ver">v${r.version}</span><span>${arrow}</span></a>`;
+    })
+    .join("");
+  return `<div class="release-links" aria-label="Latest Releases">${pills}</div>`;
+}
+
+async function loadReleasesManifest() {
+  try {
+    const res = await fetch(`./releases.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.releases) {
+      LIVE_RELEASES = data.releases;
+      renderProjects();
+    }
+  } catch (_) {
+    // Silent fallback when opened via file:// or offline
+  }
+}
 
 const EN_STATIC_UI = {};
 const EN_META = {
@@ -534,6 +568,7 @@ function renderProjects() {
         <ul class="case-facts">${factsHtml}</ul>
         <div class="tech-tags">${tagsHtml}</div>
         <div class="case-links">${reposHtml}</div>
+        ${renderProjectReleasesHtml(proj.index)}
         ${proj.scopeNote ? `<p class="scope-note">${proj.scopeNote}</p>` : ""}
       </div>
       <div class="media-panel">
@@ -1585,3 +1620,4 @@ setupCareCycle();
 setupLifecycle();
 setupInteractions();
 applyLanguage(currentLang);
+loadReleasesManifest();

@@ -1,0 +1,76 @@
+name: Sync Portfolio Releases
+
+on:
+  repository_dispatch:
+    types: [sync-portfolio-releases]
+  workflow_dispatch:
+    inputs:
+      app_id:
+        description: "Optional app_id to focus on (default syncs all releases)"
+        required: false
+
+concurrency:
+  group: sync-portfolio-releases
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.PORTFOLIO_RELEASE_TOKEN || github.token }}
+
+      - name: Update releases.json from dispatch / GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_PATH: ${{ github.event_path }}
+        shell: bash
+        run: |
+          python3 scripts/sync_releases.py
+
+      - name: Refresh Alalameya Web Demo when alameya-dashboard updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          APP_ID="${{ github.event.client_payload.app_id }}"
+          if [ "$APP_ID" = "alameya-dashboard" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if gh release view "alameya-dashboard-latest" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+              rm -rf "${{ runner.temp }}/dash_web"
+              mkdir -p "${{ runner.temp }}/dash_web"
+              if gh release download "alameya-dashboard-latest" \
+                --repo "${{ github.repository }}" \
+                --pattern "alameya-dashboard-web-latest.zip" \
+                --dir "${{ runner.temp }}/dash_web"; then
+                rm -rf alameya-dashboard
+                mkdir -p alameya-dashboard
+                unzip -oq "${{ runner.temp }}/dash_web/alameya-dashboard-web-latest.zip" -d alameya-dashboard
+                find alameya-dashboard -iname '*.env*' -delete
+              fi
+            fi
+          fi
+
+      - name: Commit & push updated portfolio release manifest
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json alameya-dashboard
+          if git diff --cached --quiet; then
+            echo "No portfolio release changes to commit."
+            exit 0
+          fi
+          APP_ID="${{ github.event.client_payload.app_id }}"
+          VER="${{ github.event.client_payload.version }}"
+          if [ -n "$APP_ID" ] && [ -n "$VER" ]; then
+            git commit -m "chore(release): update ${APP_ID} to v${VER}"
+          else
+            git commit -m "chore(release): sync portfolio release manifest"
+          fi
+          git push origin main
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null 2>&1 || true
