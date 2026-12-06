@@ -154,8 +154,7 @@ button {
 }
 
 .theme-toggle,
-.lang-toggle,
-.cv-link-pill {
+.lang-toggle {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-secondary);
@@ -168,8 +167,7 @@ button {
 }
 
 .theme-toggle:hover,
-.lang-toggle:hover,
-.cv-link-pill:hover {
+.lang-toggle:hover {
   border-color: var(--border-strong);
   color: var(--text);
 }
@@ -1377,8 +1375,7 @@ button {
     gap: 6px;
   }
   .theme-toggle,
-  .lang-toggle,
-  .cv-link-pill {
+  .lang-toggle {
     font-size: 12px;
     padding: 5px 9px;
   }

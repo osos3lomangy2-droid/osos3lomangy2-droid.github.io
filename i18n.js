@@ -11,7 +11,6 @@ window.PORTFOLIO_AR = {
     navLifecycle: "دورة الصيانة",
     navArch: "البنية التقنية",
     navContact: "تواصل",
-    cvPill: "السيرة الذاتية",
     themeDark: "داكن",
     themeLight: "فاتح",
     langToggle: "EN",
@@ -20,7 +19,6 @@ window.PORTFOLIO_AR = {
     heroSummary:
       "أصمم وأطوّر تطبيقات متكاملة ببنية معمارية نظيفة (Clean Architecture)، وإدارة حالة صارمة، وتغطية اختبارات مؤتمتة — تشمل منصات الرعاية الصحية، وأنظمة التوزيع الميداني، وخوادم أصول إنترنت الأشياء، وتطبيقات التجارة الإلكترونية والعمل دون اتصال.",
     ctaWork: "استعراض الأعمال",
-    ctaCv: "فتح السيرة الذاتية / PDF",
     ctaGithub: "حساب GitHub",
     copyEmail: "نسخ البريد الإلكتروني",
     copied: "تم النسخ",
@@ -92,7 +90,6 @@ window.PORTFOLIO_AR = {
     contactDesc: "متاح لأدوار مهندس Flutter، وتطوير أنظمة الجوال، والعمل المتكامل Full-Stack. تواصل مباشرة أو استعرض الكود المصدري.",
     copyEmailFooter: "نسخ البريد الإلكتروني",
     githubBtn: "GitHub",
-    cvBtn: "السيرة الذاتية",
     footerLeft: "أسامة عبدالنبي — الملف الهندسي للأعمال",
     footerRight: "مبني من مستودعات برمجية موثقة ولقطات حية حقيقية",
     lightboxClose: "إغلاق (Esc)",

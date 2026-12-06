@@ -1,7 +1,6 @@
 # Osama Abdel-Nabi Rushdi — Engineering Portfolio
 
-Live Portfolio: **https://osos3lomangy2-droid.github.io/**  
-Printable CV: **https://osos3lomangy2-droid.github.io/cv.html**
+Live Portfolio: **https://osos3lomangy2-droid.github.io/**
 
 ## Featured Engineering Systems
 
