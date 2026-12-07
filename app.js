@@ -16,7 +16,7 @@ const PROJECTS = [
       { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/enaya-app" }
     ],
     scopeNote:
-      "Current status (In Development): Core Flutter screens and the custom Odoo module (enaya_hospital) are implemented and testable in the preview build. Online payments, live CCHI/NPHIES insurance integration, and remaining clinical workflows are still under active development.",
+      "Current status (In Development): Core Flutter screens and the custom Odoo module (enaya_hospital) are implemented and testable in the preview build. Online payments, live CCHI/NPHIES insurance integration, and remaining clinical workflows are still under active development. Live Odoo testing note: The Odoo 19 server runs locally during development rather than on a public cloud host — to test the Android APK live alongside Odoo, open the active local Wi-Fi or temporary Cloudflare Tunnel link shared during the review session and enter that same URL in the app's login-screen server field.",
     media: [
       {
         label: "Patient Suite",
