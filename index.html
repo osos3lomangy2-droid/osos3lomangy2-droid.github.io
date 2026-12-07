@@ -21,6 +21,7 @@
         <a href="#work" data-i18n="navWork">Systems</a>
         <a href="#care-cycle" data-i18n="navCare">Care Lifecycle</a>
         <a href="#lifecycle" data-i18n="navLifecycle">Dispatch Lifecycle</a>
+        <a href="#media-work" data-i18n="navMediaWork">Decks &amp; Media</a>
         <a href="#architecture" data-i18n="navArch">Architecture</a>
         <a href="#contact" data-i18n="navContact">Live Review</a>
       </nav>
@@ -158,6 +159,26 @@
             <span id="lcVideoPath">assets/alameya/cycles/01_cycle1_customer_journey.mp4</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="media-work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker" data-i18n="mwKicker">Company Deliverables · Presentations &amp; Media</div>
+            <h2 class="section-title" data-i18n="mwTitle">Presentations &amp; Project Videos</h2>
+          </div>
+          <div class="segmented-control" id="mwFilterBar" role="tablist" aria-label="Filter media deliverables">
+            <button class="seg-btn active" type="button" data-mw-filter="all" role="tab" aria-selected="true" data-i18n="mwFilterAll">All (8)</button>
+            <button class="seg-btn" type="button" data-mw-filter="deck" role="tab" aria-selected="false" data-i18n="mwFilterDeck">Presentations</button>
+            <button class="seg-btn" type="button" data-mw-filter="video" role="tab" aria-selected="false" data-i18n="mwFilterVideo">Videos &amp; 3D</button>
+          </div>
+        </div>
+        <p class="lifecycle-intro" data-i18n="mwDesc">
+          Latest versions of technical decks, profiles, and 3D/product videos prepared across company projects — click any preview to zoom, play videos inline, or open the full PDF.
+        </p>
+        <div class="mw-grid" id="mediaWorkGrid"></div>
       </div>
     </section>
 

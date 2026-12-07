@@ -1608,12 +1608,274 @@ function applyLanguage(lang) {
   renderCareChapters(false);
   renderLifecycle();
   renderLifecycleChapters(false);
+  renderMediaWork();
+}
+
+const MEDIA_WORK = [
+  {
+    id: "lomah",
+    categories: ["deck", "video"],
+    date: "2026-09",
+    badgeEn: "Defense & Training · Deck & Video",
+    badgeAr: "أنظمة الرماية · عرض تقديمي وفيديو",
+    titleEn: "LOMAH Electronic Target System",
+    titleAr: "جهاز لوما للرماية الإلكترونية (LOMAH)",
+    descEn:
+      "Technical presentation deck (16 slides) and product overview video prepared for the LOMAH target system.",
+    descAr:
+      "عرض تقديمي فني (16 شريحة) وفيديو تعريفي لمنظومة لوما للرماية الإلكترونية.",
+    views: [
+      { kind: "image", labelEn: "Deck Cover", labelAr: "غلاف العرض", src: "assets/media-work/lomah/lomah_deck_cover.png" },
+      { kind: "video", labelEn: "Product Video", labelAr: "فيديو العرض", src: "assets/media-work/lomah/lomah_video.mp4", poster: "assets/media-work/lomah/lomah_deck_cover.png" }
+    ],
+    links: [
+      { labelEn: "Presentation PDF (16p)", labelAr: "فتح البرزنتيشن PDF (16 ص)", href: "assets/media-work/lomah/lomah_presentation.pdf" }
+    ]
+  },
+  {
+    id: "gizan",
+    categories: ["deck"],
+    date: "2026-10",
+    badgeEn: "Solar & Security · Full Solution & Diagram",
+    badgeAr: "طاقة شمسية وكاميرات · العرض الكامل والدياجرام",
+    titleEn: "Gizan Solar CCTV Power Solution",
+    titleAr: "مشروع كاميرات الطاقة الشمسية — جازان",
+    descEn:
+      "Full solar CCTV solution presentation (20 slides) and technical wiring diagram PDF for off-grid camera installations.",
+    descAr:
+      "العرض التقديمي الكامل لحلول كاميرات الطاقة الشمسية (20 شريحة) والمخطط الفني (PDF) لمشروع جازان.",
+    views: [
+      { kind: "image", labelEn: "Full Solution", labelAr: "العرض الكامل", src: "assets/media-work/gizan/gizan_full_cover.png" }
+    ],
+    links: [
+      { labelEn: "Full Solution PDF (20p)", labelAr: "العرض الكامل PDF (20 ص)", href: "assets/media-work/gizan/gizan_full_solution.pdf" },
+      { labelEn: "System Diagram PDF", labelAr: "الدياجرام الفني PDF", href: "assets/media-work/gizan/solar_cctv_diagram_v2.pdf" }
+    ]
+  },
+  {
+    id: "smart-lighting",
+    categories: ["deck", "video"],
+    date: "2026-08",
+    badgeEn: "Smart Infrastructure · Profiles & Video",
+    badgeAr: "الإنارة الذكية · بروفايلات وفيديو",
+    titleEn: "Smart Solar & Mix Street-Lighting",
+    titleAr: "منظومة الإنارة الذكية (الطاقة الشمسية و Mix)",
+    descEn:
+      "Arabic solar streetlight profile (31 slides), Mix Streetlight final profile, and promotional showcase video covering smart street-lighting deployments.",
+    descAr:
+      "بروفايل الإنارة بالطاقة الشمسية بالعربية (31 شريحة)، وبروفايل Mix Streetlight النهائي، وفيديو استعراضي لمشاريع الإنارة الذكية.",
+    views: [
+      { kind: "image", labelEn: "Solar Profile", labelAr: "بروفايل الشمسية", src: "assets/media-work/smart-lighting/lighting_deck_cover.png" },
+      { kind: "image", labelEn: "Mix Profile", labelAr: "بروفايل Mix", src: "assets/media-work/smart-lighting/mix_streetlight_cover.png" },
+      { kind: "video", labelEn: "Promo Video", labelAr: "فيديو العرض", src: "assets/media-work/smart-lighting/smart_lighting_video.mp4", poster: "assets/media-work/smart-lighting/lighting_deck_cover.png" }
+    ],
+    links: [
+      { labelEn: "Solar Profile PDF (31p)", labelAr: "بروفايل الشمسية PDF", href: "assets/media-work/smart-lighting/solar_streetlight_profile_ar.pdf" },
+      { labelEn: "Mix Streetlight PDF", labelAr: "بروفايل Mix PDF", href: "assets/media-work/smart-lighting/mix_streetlight_profile_final.pdf" }
+    ]
+  },
+  {
+    id: "ozone",
+    categories: ["deck"],
+    date: "2026-03",
+    badgeEn: "Ozone & Diriyah · 3 Technical Profiles",
+    badgeAr: "أجهزة الأوزون والدرعية · 3 بروفايلات فنية",
+    titleEn: "Ozone Devices & Diriyah Presentation",
+    titleAr: "أجهزة الأوزون وبروفايل عرض الدرعية",
+    descEn:
+      "Diriyah presentation final profile, complete Ozone devices catalog, and Big Elozo ozone unit design deck.",
+    descAr:
+      "البروفايل النهائي لعرض الدرعية، وكتالوج جميع أجهزة الأوزون، وتصميم وحدة Big Elozo للأوزون.",
+    views: [
+      { kind: "image", labelEn: "Diriyah Profile", labelAr: "عرض الدرعية", src: "assets/media-work/ozone/ozone_cover.png" },
+      { kind: "image", labelEn: "All Devices", labelAr: "جميع الأجهزة", src: "assets/media-work/ozone/ozone_all_cover.png" },
+      { kind: "image", labelEn: "Big Elozo", labelAr: "Big Elozo", src: "assets/media-work/ozone/big_elozo_cover.png" }
+    ],
+    links: [
+      { labelEn: "Diriyah Profile PDF", labelAr: "عرض الدرعية PDF", href: "assets/media-work/ozone/ozone_profile_final4.pdf" },
+      { labelEn: "All Ozone Devices PDF", labelAr: "جميع أجهزة الأوزون PDF", href: "assets/media-work/ozone/ozone_all_devices.pdf" },
+      { labelEn: "Big Elozo PDF", labelAr: "تصميم Big Elozo PDF", href: "assets/media-work/ozone/big_elozo_ozone.pdf" }
+    ]
+  },
+  {
+    id: "bus-shelter",
+    categories: ["deck", "video"],
+    date: "2026-06",
+    badgeEn: "Urban Infrastructure · 3D Video & Deck",
+    badgeAr: "البنية الحضرية · فيديو 3D وعرض فني",
+    titleEn: "Smart Bus Shelter System",
+    titleAr: "مشروع مظلة الباص الذكية (Bus Shelter)",
+    descEn:
+      "3D architectural animation video and 23-slide technical presentation showcasing smart solar bus shelter design, components, and assembly.",
+    descAr:
+      "فيديو 3D معماري وعرض تقديمي من 23 شريحة يوضح تصميم ومكونات وتفاصيل تركيب مظلة الباص الذكية.",
+    views: [
+      { kind: "image", labelEn: "Deck Cover", labelAr: "غلاف العرض", src: "assets/media-work/bus-shelter/bus_shelter_cover.png" },
+      { kind: "video", labelEn: "3D Video", labelAr: "فيديو 3D", src: "assets/media-work/bus-shelter/bus_shelter_3d_video.mp4", poster: "assets/media-work/bus-shelter/bus_shelter_cover.png" }
+    ],
+    links: [
+      { labelEn: "Presentation PDF (23p)", labelAr: "فتح البرزنتيشن PDF (23 ص)", href: "assets/media-work/bus-shelter/smart_bus_shelter_f2.pdf" }
+    ]
+  },
+  {
+    id: "sante",
+    categories: ["deck"],
+    date: "2026-05",
+    badgeEn: "Catering & Hospitality · Company Profile",
+    badgeAr: "التموين والوجبات · بروفايل تعريفي",
+    titleEn: "Sante Catering Profile",
+    titleAr: "بروفايل سانتي للوجبات (Sante)",
+    descEn:
+      "Final 10-slide company profile presentation crafted for Sante Catering services and meal operations.",
+    descAr:
+      "النسخة النهائية المعتمدة من بروفايل سانتي للوجبات (10 شرائح) لاستعراض خدمات التموين والتشغيل.",
+    views: [
+      { kind: "image", labelEn: "Profile Cover", labelAr: "غلاف البروفايل", src: "assets/media-work/sante/sante_cover.png" }
+    ],
+    links: [
+      { labelEn: "Profile PDF (10p)", labelAr: "فتح البروفايل PDF (10 ص)", href: "assets/media-work/sante/sante_profile_final3.pdf" }
+    ]
+  },
+  {
+    id: "security-odoo",
+    categories: ["video"],
+    date: "2026-04",
+    badgeEn: "Security & ERP · Integration Video",
+    badgeAr: "الأنظمة الأمنية و Odoo · فيديو تكامل",
+    titleEn: "Security Systems — Odoo ERP Integration",
+    titleAr: "تكامل الأنظمة الأمنية مع Odoo ERP",
+    descEn:
+      "Recorded walkthrough demonstrating live synchronization between the security systems application and Odoo ERP backend.",
+    descAr:
+      "تسجيل عملي يوضح الربط والتكامل المباشر بين تطبيق الأنظمة الأمنية ونظام Odoo ERP.",
+    views: [
+      { kind: "video", labelEn: "Integration Video", labelAr: "فيديو التكامل", src: "assets/media-work/security-odoo/odoo_integration_video.mp4", poster: "assets/media-work/security-odoo/security_odoo_cover.png" }
+    ],
+    links: []
+  },
+  {
+    id: "solar-profile",
+    categories: ["deck"],
+    date: "2026-02",
+    badgeEn: "Renewable Energy · Bilingual Profiles (AR & EN)",
+    badgeAr: "الطاقة المتجددة · بروفايل عربي وإنجليزي",
+    titleEn: "Alalameya Solar Energy Profiles (AR & EN)",
+    titleAr: "بروفايل الطاقة الشمسية — العالمية (عربي وإنجليزي)",
+    descEn:
+      "Complete Arabic and English corporate profiles presenting Alalameya's solar energy division, technical capabilities, and project scope.",
+    descAr:
+      "النسختان العربية والإنجليزية من البروفايل التعريفي لقطاع الطاقة الشمسية بالشركة العالمية.",
+    views: [
+      { kind: "image", labelEn: "Arabic Cover", labelAr: "الغلاف العربي", src: "assets/media-work/solar-profile/solar_profile_cover.png" },
+      { kind: "image", labelEn: "English Cover", labelAr: "الغلاف الإنجليزي", src: "assets/media-work/solar-profile/solar_profile_en_cover.png" }
+    ],
+    links: [
+      { labelEn: "Arabic Profile PDF", labelAr: "البروفايل العربي PDF", href: "assets/media-work/solar-profile/alameya_solar_profile_ar.pdf" },
+      { labelEn: "English Profile PDF", labelAr: "البروفايل الإنجليزي PDF", href: "assets/media-work/solar-profile/alameya_solar_profile_en.pdf" }
+    ]
+  }
+];
+
+let mwActiveFilter = "all";
+const mwActiveViewState = {};
+
+function renderMediaWork() {
+  const grid = document.getElementById("mediaWorkGrid");
+  if (!grid) return;
+  const isAr = currentLang === "ar";
+  const items = MEDIA_WORK.filter((item) => mwActiveFilter === "all" || item.categories.includes(mwActiveFilter));
+
+  grid.innerHTML = items
+    .map((item) => {
+      const viewIdx = mwActiveViewState[item.id] ?? 0;
+      const view = item.views[viewIdx] || item.views[0];
+      const title = isAr ? item.titleAr : item.titleEn;
+      const badge = isAr ? item.badgeAr : item.badgeEn;
+      const desc = isAr ? item.descAr : item.descEn;
+
+      const stageHtml =
+        view.kind === "video"
+          ? `<video src="${view.src}" poster="${view.poster || ""}" controls playsinline preload="metadata"></video>`
+          : `<img src="${view.src}" alt="${title}" loading="lazy" data-mw-zoom="${view.src}" data-mw-cap="${title}" />`;
+
+      const switcherHtml =
+        item.views.length > 1
+          ? `<div class="mw-switcher">${item.views
+              .map(
+                (v, idx) =>
+                  `<button type="button" class="mw-tab ${idx === viewIdx ? "active" : ""}" data-mw-id="${item.id}" data-mw-view="${idx}">${
+                    isAr ? v.labelAr : v.labelEn
+                  }</button>`
+              )
+              .join("")}</div>`
+          : "";
+
+      const linksHtml = item.links.length
+        ? `<div class="mw-actions">${item.links
+            .map(
+              (l) =>
+                `<a class="mw-link" href="${l.href}" target="_blank" rel="noopener">${isAr ? l.labelAr : l.labelEn} ↗</a>`
+            )
+            .join("")}</div>`
+        : "";
+
+      return `
+        <article class="mw-card">
+          <div class="mw-stage">${stageHtml}</div>
+          ${switcherHtml}
+          <div class="mw-body">
+            <div class="mw-meta">
+              <span>${badge}</span>
+              <span>${item.date}</span>
+            </div>
+            <h3 class="mw-title">${title}</h3>
+            <p class="mw-desc">${desc}</p>
+            ${linksHtml}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function setupMediaWork() {
+  const filterBar = document.getElementById("mwFilterBar");
+  const grid = document.getElementById("mediaWorkGrid");
+  if (filterBar) {
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mw-filter]");
+      if (!btn) return;
+      mwActiveFilter = btn.dataset.mwFilter;
+      filterBar.querySelectorAll("[data-mw-filter]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      renderMediaWork();
+    });
+  }
+  if (grid) {
+    grid.addEventListener("click", (e) => {
+      const tab = e.target.closest("[data-mw-view]");
+      if (tab) {
+        mwActiveViewState[tab.dataset.mwId] = Number(tab.dataset.mwView);
+        renderMediaWork();
+        return;
+      }
+      const img = e.target.closest("[data-mw-zoom]");
+      if (img) {
+        openLightbox(img.dataset.mwZoom, img.dataset.mwCap);
+      }
+    });
+  }
+  renderMediaWork();
 }
 
 snapshotEnglishBaseline();
 renderProjects();
 setupCareCycle();
 setupLifecycle();
+setupMediaWork();
 setupInteractions();
 applyLanguage(currentLang);
 loadReleasesManifest();
