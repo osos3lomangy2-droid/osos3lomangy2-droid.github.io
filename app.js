@@ -163,7 +163,7 @@ const PROJECTS = [
     tags: ["Flutter", "Shadcn UI", "BLoC", "Cloud Firestore", "Cloud Functions v2", "Moyasar", "Google Maps"],
     repos: [
       { label: "Live Dashboard Demo", url: "./alameya-dashboard/" },
-      { label: "Release APKs & Videos (v1.0.0)", url: "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/v1.0.0-alameya" },
+      { label: "All Releases & APKs", url: "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases" },
       { label: "Admin Dashboard", url: "https://github.com/osos3lomangy2-droid/alameya_dashboard" },
       { label: "Technician App", url: "https://github.com/osos3lomangy2-droid/alameya_technician" },
       { label: "Customer App", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/alameya_mentainance" }

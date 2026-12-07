@@ -85,7 +85,7 @@ def main() -> None:
             entry["status"] = "published"
             if matched.get("size") is not None:
                 entry["assetSizeBytes"] = matched["size"]
-            if matched.get("url"):
+            if matched.get("url") and entry.get("buildKind") != "web_demo":
                 entry["downloadUrl"] = matched["url"]
 
     manifest["updatedAt"] = now_iso

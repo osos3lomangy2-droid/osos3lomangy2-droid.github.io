@@ -55,7 +55,7 @@
       "buildKind": "web_demo",
       "labelEn": "Dashboard Web",
       "labelAr": "لوحة العمليات لايف",
-      "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/alameya-dashboard-latest/alameya-dashboard-web-latest.zip",
+      "downloadUrl": "./alameya-dashboard/",
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-dashboard-latest",
       "repo": "osos3lomangy2-droid/alameya_dashboard",
       "status": "published",
