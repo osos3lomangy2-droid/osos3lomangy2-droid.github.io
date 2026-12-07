@@ -1,10 +1,10 @@
 const PROJECTS = [
   {
     index: "01",
-    domain: "Healthcare · Flutter + Odoo ERP",
+    domain: "Healthcare · In Active Development · Flutter + Odoo ERP",
     title: "Enaya Hospital & Extended Care Platform",
     summary:
-      "Multi-role digital healthcare platform serving Patients, Doctors, and Nurses across outpatient clinics, inpatient extended care, and home-care visits, backed by a custom Odoo ERP clinical module.",
+      "Multi-role healthcare platform currently under active development for Patients, Doctors, and Nurses (outpatient clinics, extended care, and home visits), connected to a custom Odoo ERP module in staging.",
     facts: [
       { label: "Client Scope", value: "39 modular Flutter features across Patient, Doctor & Nurse workflows" },
       { label: "Backend", value: "Custom Odoo module (enaya_hospital) with 40+ REST endpoints & QWeb PDFs" },
@@ -16,7 +16,7 @@ const PROJECTS = [
       { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/enaya-app" }
     ],
     scopeNote:
-      "Production transparency: online payment gateway and live CCHI/NPHIES insurance feeds are staged behind AppConfig.showMockData pending production gateway onboarding.",
+      "Current status (In Development): Core Flutter screens and the custom Odoo module (enaya_hospital) are implemented and testable in the preview build. Online payments, live CCHI/NPHIES insurance integration, and remaining clinical workflows are still under active development.",
     media: [
       {
         label: "Patient Suite",
@@ -284,7 +284,7 @@ const PROJECTS = [
       { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/solar_energy" }
     ],
     scopeNote:
-      "Current scope manages physical device inventory (Projects, Gateways, Lighting Units), RBAC, and Audit logs; hardware telemetry and dimming control are scoped as future domains.",
+      "Current milestone: Covers physical device inventory (Projects, Gateways, Lighting Units), RBAC, and audit logs. Live hardware telemetry and remote dimming control are planned for a later phase.",
     media: [
       {
         label: "Dashboard",
@@ -396,7 +396,7 @@ const PROJECTS = [
       { label: "Admin Portal", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/furnitchi_admin" }
     ],
     scopeNote:
-      "Verified scope: PaymentPage in furnitchi-app currently targets Stripe test-key configuration while catalog persistence and Admin media uploads connect to Cloud Firestore and Supabase Storage.",
+      "Current milestone: Catalog management and media uploads run on Cloud Firestore and Supabase Storage, while checkout currently uses Stripe test mode.",
     media: [
       {
         label: "Storefront",
@@ -539,9 +539,6 @@ function renderProjects() {
       .map((f) => `<li><strong>${f.label}</strong><span>${f.value}</span></li>`)
       .join("");
     const tagsHtml = proj.tags.map((t) => `<span class="tech-tag">${t}</span>`).join("");
-    const reposHtml = proj.repos
-      .map((r) => `<a class="repo-link" href="${r.url}" target="_blank" rel="noopener">${r.label} ↗</a>`)
-      .join("");
 
     const thumbsHtml = proj.media
       .map((m, mIdx) => {
@@ -567,7 +564,6 @@ function renderProjects() {
         <p class="case-summary">${proj.summary}</p>
         <ul class="case-facts">${factsHtml}</ul>
         <div class="tech-tags">${tagsHtml}</div>
-        <div class="case-links">${reposHtml}</div>
         ${renderProjectReleasesHtml(proj.index)}
         ${proj.scopeNote ? `<p class="scope-note">${proj.scopeNote}</p>` : ""}
       </div>
