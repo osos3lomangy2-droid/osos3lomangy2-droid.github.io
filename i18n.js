@@ -98,7 +98,8 @@ window.PORTFOLIO_AR = {
     ],
     contactTitle: "جاهز للمراجعة والتجربة المباشرة",
     contactDesc: "أحدث نسخ الـ APK المنشورة ومعاينة لوحة تشغيل العالمية الحية متاحة مباشرة في هذه الصفحة للتجربة الميدانية ومناقشة الملاحظات والمرحلة القادمة.",
-    reviewDashBtn: "فتح لوحة التشغيل الحية ↗",
+    reviewDashBtn: "فتح لوحة الصيانة لايف ↗",
+    reviewFurnitchiBtn: "بوابة إدارة فرنتشي لايف ↗",
     reviewSystemsBtn: "تحميل أحدث نسخ APK",
     copyEmailFooter: "نسخ البريد الإلكتروني",
     footerLeft: "أسامة عبدالنبي — ملخص الأنظمة والمشاريع الهندسية",
@@ -155,10 +156,10 @@ window.PORTFOLIO_AR = {
       summary:
         "منصة صيانة ميدانية متكاملة تربط بين ثلاثة تطبيقات Flutter متخصصة — تطبيق العميل، تطبيق الفني الميداني، ولوحة عمليات المنسقين — متزامنة لحظياً عبر Cloud Firestore و Cloud Functions v2.",
       facts: [
-        { label: "تطبيق العميل", value: "18 وحدة برمجية، تشخيص ذكي للأعطال، دفع Moyasar، وفواتير PDF بـ ZATCA QR" },
-        { label: "تطبيق الفني", value: "10 وحدات، خريطة رحلة GPS حية، أوامر عمل مفصّلة، وحفظ مسودات دون إنترنت" },
-        { label: "لوحة العمليات", value: "23 وحدة، رادار نطاقات الرياض الـ 5، ترشيح ذكي، عقود AMC وسجل رقابة" },
-        { label: "البنية السحابية", value: "بث لحظي عبر Cloud Firestore ومشغلات Node.js Cloud Functions v2 للإشعارات" }
+        { label: "تطبيق العميل", value: "18 وحدة برمجية، تشخيص ذكي للأعطال، دفع Moyasar و Webhooks، وفواتير PDF بـ ZATCA QR" },
+        { label: "تطبيق الفني", value: "10 وحدات، خريطة رحلة GPS حية، أوامر عمل مفصّلة، مزامنة أوفلاين وإشعارات متوافقة مع PDPL" },
+        { label: "لوحة العمليات", value: "بوابة ويب حية على Firebase، رادار الرياض، مركز الإشعارات، ملف العميل 360 وعقود AMC" },
+        { label: "البنية السحابية", value: "بث لحظي عبر Cloud Firestore ومشغلات Cloud Functions v2 في منطقة الدوحة (me-central2)" }
       ],
       repos: [
         "تجربة الداشبورد لايف",
@@ -226,19 +227,19 @@ window.PORTFOLIO_AR = {
       ]
     },
     "05": {
-      domain: "تجارة إلكترونية · Flutter + Firebase + Supabase",
+      domain: "تجارة إلكترونية · Flutter + Firebase Hosting",
       title: "منظومة Furnitchi (Vernici) للأثاث والديكور",
       summary:
-        "منصة تجارة إلكترونية من تطبيقين تجمع متجر عملاء ثنائي اللغة (عربي/إنجليزي) بـ Cloud Firestore و Stripe و Google Maps، مع بوابة إدارة للمنتجات والصور على Supabase Storage.",
+        "منصة تجارة إلكترونية من تطبيقين تجمع متجر عملاء ثنائي اللغة (Cloud Firestore، دفع Moyasar مع جدولة التوصيل، طلبات الاسترجاع وبحث فوري) مع بوابة إدارة وتوزيع حي مستضافة على Firebase.",
       facts: [
-        { label: "تطبيق العميل", value: "Clean Architecture + BLoC/Cubit، حقن GetIt، مصادقة Firebase/Google و Firestore" },
-        { label: "الدفع والشحن", value: "تكامل واجهة Stripe (بيئة اختبارية) وتحديد عناوين الشحن عبر Google Maps / Geolocator" },
-        { label: "بوابة الأدمن", value: "ProductBloc لإدارة الكتالوج، خيارات الألوان، الخصومات، ورفع الصور عبر Supabase Storage" },
-        { label: "التوطين", value: "دعم العربية والإنجليزية عبر AppLocalizations وحسابات السلة بالريال السعودي" }
+        { label: "تطبيق العميل", value: "Clean Architecture + BLoC/Cubit، بحث فوري بالرئيسية، طلبات الاسترجاع، Crashlytics وحالة الاتصال" },
+        { label: "الدفع والتوصيل", value: "تكامل Moyasar مع فترات التوصيل المجدولة، فواتير ZATCA وتحديد العناوين بـ Google Maps" },
+        { label: "بوابة الإدارة والتوزيع", value: "بوابة ويب حية على Firebase تضم مؤشر 7 أيام، خريطة المناديب، المناطق، الكوبونات وبحث Ctrl+K" },
+        { label: "السحابة والتوطين", value: "Cloud Firestore (me-central2)، مركز الإشعارات الحي، ودعم عربي/إنجليزي كامل بـ RTL" }
       ],
       repos: ["تطبيق العميل", "بوابة الأدمن"],
       scopeNote:
-        "المرحلة الحالية: إدارة الكتالوج ورفع الصور يعملان على Cloud Firestore و Supabase Storage، بينما شاشة الدفع تعمل حالياً بوضع Stripe الاختباري.",
+        "النشر الحي: بوابة إدارة وتوزيع فرنتشي متاحة مباشرة على Firebase Hosting (furnitchi-store.web.app) بالتكامل مع أحدث نسخة من تطبيق العملاء.",
       media: [
         { label: "واجهة المتجر", caption: "واجهة Vernici / Furnithi Homes الرئيسية، اختصارات الأقسام، وشبكة المنتجات" },
         { label: "المنتج والسلة", caption: "شاشة تفاصيل المنتج الهندسية وملخص السلة والمجموع الفرعي بالريال السعودي" },

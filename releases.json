@@ -51,16 +51,16 @@
       "projectIndex": "02",
       "releaseTag": "alameya-dashboard-latest",
       "assetName": "alameya-dashboard-web-latest.zip",
-      "version": "1.0.0+1",
+      "version": "1.0.0+2",
       "buildKind": "web_demo",
-      "labelEn": "Dashboard Web",
+      "labelEn": "Live Dashboard",
       "labelAr": "لوحة العمليات لايف",
-      "downloadUrl": "./alameya-dashboard/",
-      "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-dashboard-latest",
+      "downloadUrl": "https://alalameya-maintenace-sa.web.app/",
+      "releaseUrl": "https://alalameya-maintenace-sa.web.app/",
       "repo": "osos3lomangy2-droid/alameya_dashboard",
       "status": "published",
-      "updatedAt": "2026-12-06T22:01:56Z",
-      "commitSha": "e15192eb30bae129a842fc27e348687e9eb84c36",
+      "updatedAt": "2026-12-14T15:32:00Z",
+      "commitSha": "6e232b5",
       "assetSizeBytes": 16647801
     },
     "solarvision-ems": {
@@ -101,7 +101,7 @@
       "labelAr": "تطبيق العميل APK",
       "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/furnitchi-app-latest/furnitchi-customer-latest.apk",
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/furnitchi-app-latest",
-      "repo": "Osama-Abdel-Nabi-Rushdi/furnitchi-app",
+      "repo": "osos3lomangy2-droid/furnitchi-app",
       "status": "pending_ci",
       "updatedAt": null
     },
@@ -109,15 +109,15 @@
       "projectIndex": "05",
       "releaseTag": "furnitchi-admin-latest",
       "assetName": "furnitchi-admin-latest.apk",
-      "version": "1.0.0+1",
-      "buildKind": "apk",
-      "labelEn": "Admin APK",
-      "labelAr": "تطبيق الأدمن APK",
-      "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/furnitchi-admin-latest/furnitchi-admin-latest.apk",
-      "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/furnitchi-admin-latest",
-      "repo": "Osama-Abdel-Nabi-Rushdi/furnitchi_admin",
-      "status": "pending_ci",
-      "updatedAt": null
+      "version": "1.0.0+2",
+      "buildKind": "web_demo",
+      "labelEn": "Live Admin Portal",
+      "labelAr": "لوحة الإدارة لايف",
+      "downloadUrl": "https://furnitchi-store.web.app/",
+      "releaseUrl": "https://furnitchi-store.web.app/",
+      "repo": "osos3lomangy2-droid/furnitchi_admin",
+      "status": "published",
+      "updatedAt": "2026-12-14T14:45:00Z"
     }
   }
 }

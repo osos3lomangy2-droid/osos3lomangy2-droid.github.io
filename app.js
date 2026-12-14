@@ -155,14 +155,14 @@ const PROJECTS = [
     summary:
       "End-to-end field maintenance platform uniting three dedicated Flutter applications — Customer App, Field Technician App, and Operations & Dispatcher Dashboard — synchronized via Cloud Firestore and Cloud Functions v2.",
     facts: [
-      { label: "Customer App", value: "18 features, smart diagnostic triage, Moyasar payment, PDF & ZATCA QR receipts" },
-      { label: "Technician App", value: "10 features, live GPS trip map, itemized work orders & offline draft sync" },
-      { label: "Admin Cockpit", value: "23 features, live Riyadh Zones dispatcher radar, AMC contracts & audit logs" },
-      { label: "Cloud Backend", value: "Cloud Firestore real-time streams & Node.js Cloud Functions v2 FCM triggers" }
+      { label: "Customer App", value: "18 features, smart diagnostic triage, Moyasar payments & webhooks, PDF & ZATCA QR receipts" },
+      { label: "Technician App", value: "10 features, live GPS trip map, itemized work orders, offline sync & PDPL-safe notifications" },
+      { label: "Admin Cockpit", value: "Live Firebase Hosting portal, Riyadh Zones radar, Notification Center, Customer 360 & AMC contracts" },
+      { label: "Cloud Backend", value: "Cloud Firestore real-time streams & Doha (me-central2) Cloud Functions v2 with PDPL disclosure" }
     ],
     tags: ["Flutter", "Shadcn UI", "BLoC", "Cloud Firestore", "Cloud Functions v2", "Moyasar", "Google Maps"],
     repos: [
-      { label: "Live Dashboard Demo", url: "./alameya-dashboard/" },
+      { label: "Live Dashboard", url: "https://alalameya-maintenace-sa.web.app/" },
       { label: "All Releases & APKs", url: "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases" },
       { label: "Admin Dashboard", url: "https://github.com/osos3lomangy2-droid/alameya_dashboard" },
       { label: "Technician App", url: "https://github.com/osos3lomangy2-droid/alameya_technician" },
@@ -383,20 +383,20 @@ const PROJECTS = [
     domain: "Multi-App E-Commerce · Flutter + Firebase + Supabase",
     title: "Furnitchi (Vernici) E-Commerce Ecosystem",
     summary:
-      "Two-app furniture and home-decor commerce platform uniting a bilingual AR/EN customer storefront (Cloud Firestore, Stripe checkout flow, Google Maps address lookup) with an Admin catalog portal powered by Supabase Storage.",
+      "Two-app furniture and home-decor commerce platform uniting a bilingual AR/EN customer storefront (Cloud Firestore, Moyasar checkout with delivery slots, return requests & inline search) with a live Firebase-hosted Admin & Dispatch Portal.",
     facts: [
-      { label: "Customer App", value: "Clean Architecture + BLoC/Cubit, GetIt/Injectable, Firebase Auth, Google Sign-In & Firestore" },
-      { label: "Payments & Shipping", value: "Stripe payment sheet integration (test-key config) & Google Maps / Geolocator Saudi shipping" },
-      { label: "Admin Portal", value: "ProductBloc & clean use cases for catalog CRUD, color variants, discounts & Supabase image uploads" },
-      { label: "Localization", value: "English & Arabic AppLocalizations delegates with SAR & multi-currency cart calculations" }
+      { label: "Customer App", value: "Clean Architecture + BLoC/Cubit, inline Home search, return requests, Crashlytics & offline banner" },
+      { label: "Payments & Delivery", value: "Moyasar checkout with scheduled delivery slots, ZATCA receipts & Google Maps Saudi addressing" },
+      { label: "Admin & Dispatch Web", value: "Live Firebase portal with 7-day revenue pulse, Courier Dispatcher map, Zones, Coupons & Ctrl+K search" },
+      { label: "Cloud & Media", value: "Cloud Firestore (me-central2), Firebase Storage / Functions, Notifications Center & AR/EN RTL" }
     ],
-    tags: ["Flutter", "Clean Architecture", "BLoC / Cubit", "Cloud Firestore", "Supabase Storage", "Stripe", "Google Maps", "AR / EN"],
+    tags: ["Flutter", "Clean Architecture", "BLoC / Cubit", "Cloud Firestore", "Firebase Hosting", "Moyasar", "Google Maps", "AR / EN"],
     repos: [
-      { label: "Customer App", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/furnitchi-app" },
-      { label: "Admin Portal", url: "https://github.com/Osama-Abdel-Nabi-Rushdi/furnitchi_admin" }
+      { label: "Customer App", url: "https://github.com/osos3lomangy2-droid/furnitchi-app" },
+      { label: "Admin Portal", url: "https://furnitchi-store.web.app/" }
     ],
     scopeNote:
-      "Current milestone: Catalog management and media uploads run on Cloud Firestore and Supabase Storage, while checkout currently uses Stripe test mode.",
+      "Live deployment: The Furnitchi Admin & Live Dispatch Portal is hosted live on Firebase Hosting (furnitchi-store.web.app), paired with the updated Android customer app.",
     media: [
       {
         label: "Storefront",
