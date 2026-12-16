@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:57:48Z",
+  "updatedAt": "2026-12-16T19:06:29Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -29,9 +29,9 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-customer-latest",
       "repo": "Osama-Abdel-Nabi-Rushdi/alameya_mentainance",
       "status": "published",
-      "updatedAt": "2026-12-14T16:57:48Z",
-      "commitSha": "5898b7a89ce4135d3ce4f34678aee1547e93958d",
-      "assetSizeBytes": 96435463
+      "updatedAt": "2026-12-16T19:06:00Z",
+      "commitSha": "c76c5ed4b985cfa538c486f7f5c153f72532ec22",
+      "assetSizeBytes": 100054152
     },
     "alameya-technician": {
       "projectIndex": "02",
@@ -45,22 +45,22 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-technician-latest",
       "repo": "osos3lomangy2-droid/alameya_technician",
       "status": "published",
-      "updatedAt": "2026-12-14T16:57:48Z",
+      "updatedAt": "2026-12-14T16:58:15Z",
       "assetSizeBytes": 86894778
     },
     "alameya-dashboard": {
       "projectIndex": "02",
       "releaseTag": "alameya-dashboard-latest",
       "assetName": "alameya-dashboard-web-latest.zip",
-      "version": "1.0.0+2",
+      "version": "1.0.0+1",
       "buildKind": "web_demo",
       "labelEn": "Live Dashboard",
       "labelAr": "لوحة العمليات لايف",
       "downloadUrl": "https://alalameya-maintenace-sa.web.app/",
-      "releaseUrl": "https://alalameya-maintenace-sa.web.app/",
+      "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-dashboard-latest",
       "repo": "osos3lomangy2-droid/alameya_dashboard",
       "status": "published",
-      "updatedAt": "2026-12-14T15:32:00Z",
+      "updatedAt": "2026-12-06T22:01:56Z",
       "commitSha": "6e232b5",
       "assetSizeBytes": 16647801
     },
