@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:17:59Z",
+  "updatedAt": "2026-12-17T13:29:31Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -37,7 +37,7 @@
       "projectIndex": "02",
       "releaseTag": "alameya-technician-latest",
       "assetName": "alameya-technician-latest.apk",
-      "version": "1.0.0+4",
+      "version": "1.0.0+5",
       "buildKind": "apk",
       "labelEn": "Technician APK",
       "labelAr": "تطبيق الفني APK",
@@ -45,9 +45,9 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-technician-latest",
       "repo": "osos3lomangy2-droid/alameya_technician",
       "status": "published",
-      "updatedAt": "2026-12-17T12:17:27Z",
+      "updatedAt": "2026-12-17T13:29:02Z",
       "assetSizeBytes": 87792333,
-      "commitSha": "64fe3fb6a7b01fb583dbb38806be5a75a40a0522"
+      "commitSha": "1b1321723bef140182d1aa79a1f5ce2e3c9ff7bd"
     },
     "alameya-dashboard": {
       "projectIndex": "02",
