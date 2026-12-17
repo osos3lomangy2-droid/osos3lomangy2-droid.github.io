@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T13:29:31Z",
+  "updatedAt": "2026-12-17T13:36:16Z",
   "releases": {
     "enaya-app": {
       "projectIndex": "01",
@@ -21,7 +21,7 @@
       "projectIndex": "02",
       "releaseTag": "alameya-customer-latest",
       "assetName": "alameya-customer-latest.apk",
-      "version": "1.0.0+4",
+      "version": "1.0.0+5",
       "buildKind": "apk",
       "labelEn": "Customer APK",
       "labelAr": "تطبيق العميل APK",
@@ -29,9 +29,9 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-customer-latest",
       "repo": "Osama-Abdel-Nabi-Rushdi/alameya_mentainance",
       "status": "published",
-      "updatedAt": "2026-12-06T22:28:32Z",
-      "commitSha": "f421f7bb167b742816313ebb1b4aa8c83dfaaee3",
-      "assetSizeBytes": 100120152
+      "updatedAt": "2026-12-17T13:35:38Z",
+      "commitSha": "452058bce742f9ff5a832bc7daad046e60a98479",
+      "assetSizeBytes": 100152920
     },
     "alameya-technician": {
       "projectIndex": "02",
@@ -45,7 +45,7 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/alameya-technician-latest",
       "repo": "osos3lomangy2-droid/alameya_technician",
       "status": "published",
-      "updatedAt": "2026-12-17T13:29:02Z",
+      "updatedAt": "2026-12-14T16:58:15Z",
       "assetSizeBytes": 87792333,
       "commitSha": "1b1321723bef140182d1aa79a1f5ce2e3c9ff7bd"
     },
