@@ -8,7 +8,8 @@ param(
     "solarvision-ems",
     "pole-location",
     "furnitchi-customer",
-    "furnitchi-admin"
+    "furnitchi-admin",
+    "enaya-home-care"
   )]
   [string]$Project,
 
@@ -31,6 +32,7 @@ $map = @{
   "pole-location"      = @{ Repo = "c:\projects\Alalameya\poll_location_app"; Pubspec = "pubspec.yaml" }
   "furnitchi-customer" = @{ Repo = "c:\projects\Alalameya\furnitchi\Ecommerce-App-With-Flutter-main\Ecommerce-App-With-Flutter-main"; Pubspec = "pubspec.yaml" }
   "furnitchi-admin"    = @{ Repo = "c:\projects\Alalameya\furnitchi\Ecommerce-App-With-Flutter-main\Furnitchi_Admin"; Pubspec = "pubspec.yaml" }
+  "enaya-home-care"    = @{ Repo = "c:\projects\Alalameya\enaya_home_care\mobile_app"; Pubspec = "pubspec.yaml" }
 }
 
 $cfg = $map[$Project]

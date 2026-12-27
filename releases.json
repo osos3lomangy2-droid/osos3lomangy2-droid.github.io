@@ -120,6 +120,22 @@
       "repo": "osos3lomangy2-droid/furnitchi_admin",
       "status": "published",
       "updatedAt": "2026-12-14T14:45:00Z"
+    },
+    "enaya-home-care": {
+      "projectIndex": "06",
+      "releaseTag": "enaya-home-care-latest",
+      "assetName": "enaya-home-care-latest.apk",
+      "version": "1.0.0+1",
+      "buildKind": "apk",
+      "labelEn": "Latest APK",
+      "labelAr": "أحدث APK",
+      "downloadUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/download/enaya-home-care-latest/enaya-home-care-latest.apk",
+      "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/enaya-home-care-latest",
+      "repo": "osos3lomangy2-droid/enaya_home_care",
+      "status": "published",
+      "updatedAt": "2026-12-27T12:20:00Z",
+      "commitSha": "7974daf",
+      "assetSizeBytes": 68697980
     }
   }
 }

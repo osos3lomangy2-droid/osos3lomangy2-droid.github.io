@@ -434,6 +434,37 @@ const PROJECTS = [
         caption: "End-to-end walkthrough across Furnitchi Customer Storefront and Admin Catalog Editor"
       }
     ]
+  },
+  {
+    index: "06",
+    domain: "Home Healthcare · Flutter + Odoo 19 + Next.js",
+    title: "Alalameya Home Care (Enaya Home Care)",
+    summary:
+      "Dedicated home healthcare & rehabilitation platform focused exclusively on in-home services — Home Nursing, Physiotherapy & Rehab, Caregivers, Home Lab, and Home Doctor — backed by a standalone Odoo 19 module and Shorebird OTA delivery.",
+    facts: [
+      { label: "Mobile App", value: "30 modular Flutter features (BLoC/Cubit, Editorial Minimalism UI, guest browsing & Shorebird OTA)" },
+      { label: "Odoo 19 Backend", value: "Standalone enaya_home_care module with 68 REST endpoints, CRM/ROAS campaigns & Omnichannel webhooks" },
+      { label: "Care Verticals", value: "Home Nursing, Rehab Sessions, Caregivers, Home Lab, Care Packages, Equipment Loans & Live Tracking" },
+      { label: "Quality & Portal", value: "40 Flutter test files (WCAG 2.1 AA, RTL/LTR & overflow checks) + Next.js 15 companion web portal" }
+    ],
+    tags: ["Flutter", "BLoC / Cubit", "Clean Architecture", "Odoo 19", "Shorebird OTA", "Next.js 15", "WCAG 2.1 AA", "AR / EN"],
+    repos: [
+      { label: "GitHub Repository", url: "https://github.com/osos3lomangy2-droid/enaya_home_care" }
+    ],
+    scopeNote:
+      "Release automation: Connected to GitHub Actions (enaya-home-care-latest) so every version bump in pubspec.yaml automatically builds and updates the APK download link here.",
+    media: [
+      {
+        label: "Brand & Booking",
+        kind: "spread",
+        route: "enaya_home_care / mobile-app",
+        srcs: [
+          "assets/enaya-home-care/01_splash.png",
+          "assets/enaya-home-care/02_home_care_booking.png"
+        ],
+        caption: "Alalameya Home Care branded launch screen & guided Home Care service booking flow"
+      }
+    ]
   }
 ];
 
