@@ -438,7 +438,7 @@ const PROJECTS = [
   {
     index: "06",
     domain: "Home Healthcare · Flutter + Odoo 19 + Next.js",
-    title: "Alalameya Home Care (Enaya Home Care)",
+    title: "Enaya Home Care Platform",
     summary:
       "Dedicated home healthcare & rehabilitation platform focused exclusively on in-home services — Home Nursing, Physiotherapy & Rehab, Caregivers, Home Lab, and Home Doctor — backed by a standalone Odoo 19 module and Shorebird OTA delivery.",
     facts: [
@@ -455,14 +455,37 @@ const PROJECTS = [
       "Release automation: Connected to GitHub Actions (enaya-home-care-latest) so every version bump in pubspec.yaml automatically builds and updates the APK download link here.",
     media: [
       {
-        label: "Brand & Booking",
+        label: "Booking & Packages",
         kind: "spread",
-        route: "enaya_home_care / mobile-app",
+        route: "enaya_home_care / booking-and-packages",
         srcs: [
-          "assets/enaya-home-care/01_splash.png",
-          "assets/enaya-home-care/02_home_care_booking.png"
+          "assets/enaya-home-care/01_booking_service.png",
+          "assets/enaya-home-care/02_booking_checkout.png",
+          "assets/enaya-home-care/03_packages_light.png"
         ],
-        caption: "Alalameya Home Care branded launch screen & guided Home Care service booking flow"
+        caption: "3-step Home Care booking wizard, Saudi VAT / promo checkout & active care packages (click any phone to zoom)"
+      },
+      {
+        label: "Tracking, Rehab & Lab",
+        kind: "spread",
+        route: "enaya_home_care / clinical-verticals",
+        srcs: [
+          "assets/enaya-home-care/06_live_tracking.png",
+          "assets/enaya-home-care/05_rehab_sessions.png",
+          "assets/enaya-home-care/04_home_lab.png"
+        ],
+        caption: "Live field specialist ETA radar, Physiotherapy FIM rehabilitation tracker & Home Lab barcode workflow"
+      },
+      {
+        label: "Caregivers & Dark Mode",
+        kind: "spread",
+        route: "enaya_home_care / caregivers-dark",
+        srcs: [
+          "assets/enaya-home-care/07_caregivers.png",
+          "assets/enaya-home-care/08_packages_dark.png",
+          "assets/enaya-home-care/09_home_lab_dark.png"
+        ],
+        caption: "Home caregiver shift booking and WCAG 2.1 AA high-contrast Dark Mode across packages & lab screens"
       }
     ]
   }
