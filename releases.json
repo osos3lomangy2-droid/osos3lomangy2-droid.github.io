@@ -125,7 +125,7 @@
       "projectIndex": "06",
       "releaseTag": "enaya-home-care-latest",
       "assetName": "enaya-home-care-latest.apk",
-      "version": "1.0.0+1",
+      "version": "1.0.0+4",
       "buildKind": "apk",
       "labelEn": "Latest APK",
       "labelAr": "أحدث APK",
@@ -133,9 +133,9 @@
       "releaseUrl": "https://github.com/osos3lomangy2-droid/osos3lomangy2-droid.github.io/releases/tag/enaya-home-care-latest",
       "repo": "osos3lomangy2-droid/enaya_home_care",
       "status": "published",
-      "updatedAt": "2026-12-27T12:20:00Z",
-      "commitSha": "7974daf",
-      "assetSizeBytes": 68697980
+      "updatedAt": "2026-12-30T16:24:36Z",
+      "commitSha": "53d2bd4",
+      "assetSizeBytes": 65850570
     }
   }
 }
